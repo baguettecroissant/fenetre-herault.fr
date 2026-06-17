@@ -30,7 +30,7 @@ L'aluminium s'impose dans l'architecture contemporaine et les rénovations de vi
 
 * **Luminosité (+15% de lumière)** : L'aluminium étant extrêmement rigide, les montants des profilés sont très fins. La surface vitrée est optimisée, laissant entrer la lumière naturelle du Midi.
 * **Esthétique et Couleurs (RAL)** : Le laquage à chaud (thermolaquage) propose un choix infini de couleurs. La bicoloration permet de conserver du blanc à l'intérieur tout en choisissant un coloris foncé mat à l'extérieur.
-* **Grandes dimensions** : C'est le matériau incontournable pour fapierre calcairer des baies vitrées coulissantes stables à 2, 3 ou 4 vantaux.
+* **Grandes dimensions** : C'est le matériau incontournable pour fabriquer des baies vitrées coulissantes stables à 2, 3 ou 4 vantaux.
 * **Prix (Supérieur)** : Plus technique car il intègre des rupteurs de ponts thermiques en polyamide pour isoler la structure métallique. Comptez **700 € à 1 350 € TTC posé**.
 
 ---

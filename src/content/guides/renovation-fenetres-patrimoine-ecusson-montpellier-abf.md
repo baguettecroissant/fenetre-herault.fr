@@ -7,28 +7,28 @@ image: "/images/guides/renovation-fenetres-patrimoine-ecusson-montpellier-abf.pn
 imageAlt: "Hôtel particulier à Montpellier avec fenêtres bois rénovées"
 ---
 
-L'architecture héraultaise tire sa signature de la fameuse pierre calcaire de terre cuite, qui confère à la ville son surnom de « Ville Rose ». Qu'il s'agisse d'une chartreuse traditionnelle, d'une maison héraultaise maraîchère à étage ou d'un immeuble classique du centre-ville, le remplacement des ouvertures doit s'opérer avec le plus grand soin esthétique pour préserver le charme du bâti.
+L'architecture héraultaise tire sa signature de la pierre calcaire blonde et des façades en enduit ocre, qui confèrent aux villes du département leur charme méridional unique. Qu'il s'agisse d'un hôtel particulier montpelliérain, d'une maison vigneronne traditionnelle ou d'un immeuble classique du centre historique, le remplacement des ouvertures doit s'opérer avec le plus grand soin esthétique pour préserver le cachet du bâti.
 
-Voici un guide pour bien choisir le matériau et la finition de vos menuiseries sur une façade en pierre calcaire.
+Voici un guide pour bien choisir le matériau et la finition de vos menuiseries sur une façade en pierre calcaire ou en enduit traditionnel.
 
 ---
 
 ## 1. Les contraintes d'urbanisme : Le rôle des Bâtiments de France (ABF)
 
-À Montpellier et dans de nombreuses communes de Hérault (comme Grenade, Revel ou Carbonne), le centre historique ou la proximité de monuments classés (tels que la basilique Saint-Sernin ou le Canal du Midi) place les habitations sous l'égide des **Architectes des Bâtiments de France (ABF)**.
+À Montpellier et dans de nombreuses communes de l'Hérault (comme Béziers, Pézenas ou Agde), le centre historique ou la proximité de monuments classés (tels que la cathédrale Saint-Pierre ou le Château de Flaugergues) place les habitations sous l'égide des **Architectes des Bâtiments de France (ABF)**.
 
 * **Le PVC blanc y est généralement interdit** sur rue car ses profilés épais et son aspect brillant jurent avec la matité de la pierre calcaire de terre cuite.
 * **Le Bois peint ou l'Aluminium laqué mat** sont privilégiés.
-* Les nuanciers locaux recommandent des teintes patrimoniales spécifiques comme le rouge pierre calcaire, le vert d'eau, le pastel héraultais ou le gris ardoise.
+* Les nuanciers locaux recommandent des teintes patrimoniales spécifiques comme l'ocre languedocien, le gris garrigue, le vert d'eau ou le blanc cassé.
 
 ---
 
 ## 2. Le Bois : L'authenticité absolue
 
-Pour les héraultaises de caractère et les chartreuses, le bois reste le matériau le plus noble et le plus respectueux de l'esprit d'origine.
+Pour les maisons vigneronnes de caractère et les hôtels particuliers, le bois reste le matériau le plus noble et le plus respectueux de l'esprit d'origine.
 * **Esthétique** : Il permet de recréer à l'identique les moulures d'époque, les petits-bois (croisillons) et les crémones traditionnelles en fonte.
 * **Matériaux** : Le chêne noble ou le pin des Pyrénées offrent une excellente résistance naturelle et une isolation thermique d'exception.
-* **Finition** : Il peut être peint dans les couleurs imposées par le nuancier de la mairie (le fameux bleu pastel ou le rouge héraultais).
+* **Finition** : Il peut être peint dans les couleurs imposées par le nuancier de la mairie (le fameux ocre languedocien ou le gris garrigue héraultais).
 
 ---
 
@@ -49,11 +49,11 @@ Si le PLU de votre commune autorise le PVC, évitez le blanc brillant standard q
 
 ---
 
-## 5. Résumé des recommandations pour une Toulousaine
+## 5. Résumé des recommandations pour une maison héraultaise
 
 | Type de Projet | Matériau recommandé | Finition / Couleur |
 | :--- | :--- | :--- |
-| **Zone classée ABF** | Bois massif ou Mixte Bois-Alu | Peinture mat pastel, rouge pierre calcaire ou gris |
-| **Maison héraultaise sur rue** | Bois traditionnel | Moulures d'origine, croisillons, quincaillerie fonte |
+| **Zone classée ABF** | Bois massif ou Mixte Bois-Alu | Peinture mat pastel, ocre languedocien ou gris |
+| **Maison vigneronne sur rue** | Bois traditionnel | Moulures d'origine, croisillons, quincaillerie fonte |
 | **Pavillon résidentiel pierre calcaire** | Aluminium ou PVC plaxé | Gris anthracite (RAL 7016) ou bicolore |
 | **Baie vitrée / Extension** | Aluminium | Profilés extra-fins laqués mat |

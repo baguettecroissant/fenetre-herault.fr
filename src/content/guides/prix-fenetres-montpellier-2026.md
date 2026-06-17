@@ -31,7 +31,7 @@ Voici les fourchettes tarifaires indicatives TTC posées à Montpellier et dans 
 ## 2. Le choix du matériau : impact sur le budget et l'isolation
 
 * **Le PVC (économique et thermique)** : Le PVC reste le choix majoritaire des propriétaires à Montpellier. C'est le matériau offrant la meilleure isolation thermique (Uw de 1.1 à 1.3) pour un coût réduit. Il est idéal pour les pièces de nuit et les petits budgets.
-* **L'Aluminium (design et lumière)** : Plus cher, l'alu offre des profilés extra-fins qui augmentent de 15% la clarté vitrée. Très rigide, il est le matériau roi pour les grandes baies vitrées de terrasses orientées sud face au climat haut-garonnais.
+* **L'Aluminium (design et lumière)** : Plus cher, l'alu offre des profilés extra-fins qui augmentent de 15% la clarté vitrée. Très rigide, il est le matériau roi pour les grandes baies vitrées de terrasses orientées sud face au climat méditerranéen héraultais.
 * **Le Bois (patrimonial)** : Obligatoire dans les secteurs sauvegardés (ABF) de Montpellier, le bois est apprécié pour son charme noble et ses qualités isolantes naturelles. Il nécessite toutefois un entretien régulier (peinture ou lasure tous les 5 à 8 ans).
 * **Le Mixte Bois-Alu (haut de gamme)** : Il associe la chaleur intérieure du bois noble à la résistance extérieure de l'aluminium thermolaqué. C'est l'investissement le plus durable et le plus performant.
 

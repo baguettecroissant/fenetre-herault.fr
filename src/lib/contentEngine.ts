@@ -95,10 +95,12 @@ export interface LocalContent {
 
 export function getLocalAgency(slug: string): { name: string; detail: string } {
   const montpellierMetropoleSlugs = new Set([
-    'montpellier', 'colomiers', 'tournefeuille', 'blagnac', 'balma', 'cugnaux', 
-    'l-union', 'saint-orens-de-gameville', 'saint-jean', 'castelginest', 
-    'villeneuve-tolosane', 'pibrac', 'cornebarrieu', 'fenouillet', 'saint-alban',
-    'quint-fonsegrives', 'beauzelle', 'plaisance-du-touch'
+    'montpellier', 'castelnau-le-lez', 'lattes', 'juvignac', 'saint-jean-de-vedas',
+    'villeneuve-les-maguelone', 'saint-gely-du-fesc', 'perols', 'le-cres', 'grabels',
+    'pignan', 'baillargues', 'fabregues', 'cournonterral', 'vendargues', 'jacou',
+    'castries', 'prades-le-lez', 'clapiers', 'saint-georges-d-orques',
+    'saint-clement-de-riviere', 'montarnaud', 'montferrier-sur-lez', 'cournonsec',
+    'sussargues', 'vailhauques', 'murviel-les-montpellier', 'saussan', 'combaillaux'
   ]);
 
   if (montpellierMetropoleSlugs.has(slug)) {
@@ -107,14 +109,14 @@ export function getLocalAgency(slug: string): { name: string; detail: string } {
       detail: "l'Agence Locale de l'Énergie et du Climat qui gère le guichet France Rénov' de la métropole héraultaise"
     };
   }
-  if (slug === 'ramonville-saint-agne' || slug === 'castanet-tolosan' || slug === 'escalquens') {
+  if (slug === 'sete' || slug === 'frontignan' || slug === 'meze' || slug === 'marseillan' || slug === 'balaruc-les-bains') {
     return {
-      name: "le guichet unique de l'amélioration de l'habitat du SICOVAL",
-      detail: "le service d'accompagnement énergétique public pour le sud-est héraultais"
+      name: "le guichet France Rénov' de Sète Agglopôle Méditerranée",
+      detail: "le service d'accompagnement énergétique public pour le bassin de Thau et le littoral héraultais"
     };
   }
   return {
-    name: "le guichet France Rénov' de la Hérault",
+    name: "le guichet France Rénov' de l'Hérault",
     detail: "le service public départemental d'accompagnement pour l'amélioration de l'habitat et les subventions MaPrimeRénov'"
   };
 }
@@ -153,14 +155,14 @@ export function getDynamicPrices(commune: Commune) {
   let priceFactor = 1.0;
   
   if (commune.population > 250000) priceFactor += 0.05; // Montpellier center premium
-  else if (commune.population > 30000) priceFactor += 0.02; // Major suburbs (Colomiers, Tournefeuille)
+  else if (commune.population > 30000) priceFactor += 0.02; // Major cities (Béziers, Sète)
   
   if (commune.secteurSauvegarde) {
     priceFactor += 0.08; // ABF regulations (Montpellier center, wood mouldings, etc.)
   }
   
   if (commune.prixM2Moyen && commune.prixM2Moyen > 3200) {
-    priceFactor += 0.03; // Premium residential zones (Balma, Ramonville)
+    priceFactor += 0.03; // Premium residential zones (Castelnau-le-Lez, Lattes)
   } else if (commune.prixM2Moyen && commune.prixM2Moyen < 2200) {
     priceFactor -= 0.05; // Accessible Pic Saint-Loup / rural zones
   }
@@ -318,10 +320,10 @@ function getGuideLinks(slug: string = '', category: string = 'main'): GuideLink[
     { href: '/guides/combien-coute-remplacement-fenetre-montpellier-2026/', label: 'Budget Fenêtres Hérault 2026', desc: 'Prix moyen par matériau et communes périurbaines pour vos travaux.' },
     { href: '/guides/aides-maprimerenov-eco-ptz-herault/', label: "Aides & Subventions 2026", desc: "Comment cumuler MaPrimeRénov', primes CEE et Éco-PTZ en Hérault." },
     { href: '/guides/bois-pvc-aluminium-guide-menuisier-héraultais/', label: 'Bois, PVC ou Aluminium : Le Match', desc: 'Performances isolantes, coût et esthétique pour votre maison ou appartement.' },
-    { href: '/guides/maison-pierre calcaire-héraultaise-choix-materiau-fenetre/', label: 'garrigue méditerranéenne & Bâtiments de France', desc: 'Les contraintes ABF à respecter à Montpellier, Muret ou Grenade.' },
+    { href: '/guides/renovation-fenetres-patrimoine-ecusson-montpellier-abf/', label: 'Patrimoine & Bâtiments de France', desc: 'Les contraintes ABF à respecter à Montpellier, Béziers ou Pézenas.' },
     { href: '/guides/remplacement-fenetre-copropriete-montpellier-syndic/', label: 'Changement de fenêtres en copro', desc: 'Règles de syndic, déclaration en mairie et subventions collectives.' },
     { href: '/guides/impact-dpe-interdiction-location-fenetres-montpellier/', label: 'Plus-value Immobilière & DPE', desc: 'Comment vos fenêtres impactent le DPE et la valeur de votre logement.' },
-    { href: '/guides/vent-d-autan-menuiseries-classement-aev-herault/', label: 'Vent d\'autan et Classement AEV', desc: 'Pourquoi le classement AEV de vos menuiseries est crucial dans le 34.' },
+    { href: '/guides/choisir-menuisier-rge-herault-certifications-pieges/', label: 'Tramontane et Classement AEV', desc: 'Pourquoi le classement AEV de vos menuiseries est crucial dans le 34.' },
     { href: '/guides/fenetres-anti-chaleur-vitrage-controle-solaire-montpellier/', label: 'Protéger son logement des canicules', desc: 'Choisir des verres à contrôle solaire pour limiter la climatisation en été.' }
   ];
 
@@ -398,7 +400,7 @@ const INTRO_POOLS: Record<string, string[]> = {
 
 const CONSEIL_POOLS = [
   "Pour vos fenêtres à {VILLE}, MaPrimeRénov' finance jusqu'à 100 € par fenêtre remplacée pour les revenus très modestes, cumulable avec la prime CEE de 45 € par équipement. Les artisans RGE déduisent fréquemment ces subventions de votre facture finale.",
-  "Dans le secteur sauvegardé de Montpellier (Capitole, Saint-Sernin, Canal du Midi) ou dans les bourgs historiques à proximité de {VILLE}, le PVC blanc peut faire l'objet de restrictions au profit du bois ou de l'aluminium laqué teinté traditionnel (comme le rouge pierre calcaire ou le gris héraultais). Renseignez-vous en mairie avant vos travaux.",
+  "Dans le secteur sauvegardé de Montpellier (l'Écusson, la Place de la Comédie, le quartier Antigone) ou dans les bourgs historiques à proximité de {VILLE}, le PVC blanc peut faire l'objet de restrictions au profit du bois ou de l'aluminium laqué teinté traditionnel (comme l'ocre languedocien ou le gris garrigue). Renseignez-vous en mairie avant vos travaux.",
   "La TVA réduite à 5,5% s'applique sur l'achat et la pose de vos menuiseries isolantes à {VILLE} si votre logement est achevé depuis plus de 2 ans. Cet allégement fiscal est accordé d'office lors d'une pose par un professionnel certifié RGE.",
   "L'éco-prêt à taux zéro (Éco-PTZ) permet de financer vos travaux de fenêtres à {VILLE} sans intérêt, avec un remboursement étalé sur 15 ans. Il peut aller jusqu'à 15 000 € pour un geste de remplacement de fenêtres.",
   "Changer des fenêtres simple vitrage pour du double vitrage Uw ≤ 1,3 W/m².K à {VILLE} permet de réduire vos déperditions thermiques par les ouvertures de 15% à 25%, ce qui représente une économie de chauffage substantielle face aux factures énergétiques.",
@@ -421,8 +423,8 @@ const WIND_EXPOSURE_POOLS = [
   "L'exposition au vent à {VILLE} est classée « {WIND_EXPOSURE} ». Les menuiseries installées doivent être testées et certifiées AEV (classement de perméabilité à l'air A*3 minimum et de résistance au vent V*C2) pour éviter tout courant d'air gênant provoqué par le Tramontane.",
   "Le climat de {VILLE} implique des vents réguliers, avec la Tramontane soufflant souvent en rafales depuis le sud-est. Une étanchéité soignée réalisée par des joints en silicone neutre et des cales d'ancrage robustes prévient toute déformation des dormants sous la pression.",
   "Avec un niveau d'exposition au vent « {WIND_EXPOSURE} » à {VILLE}, le choix des quincailleries est important. Les menuiseries équipées de gâches de sécurité multipoints garantissent une pression homogène sur les joints d'étanchéité face aux coups de vent.",
-  "Le Tramontane est un facteur clé du climat à {VILLE}. Les fenêtres de rénovation doivent être posées avec un joint d'étanchéité imprégné (compriband) pour empêcher l'air extérieur de s'infiltrer à la jonction entre la maçonnerie de pierre calcaires et le dormant.",
-  "Le classement AEV des fenêtres est primordial à {VILLE} (« {WIND_EXPOSURE} »). Un artisan menuisier certifié RGE sélectionnera des profilés certifiés NF CSTBat conçus pour préserver une étanchéité absolue même lors des tempêtes d'autan.",
+  "La Tramontane est un facteur clé du climat à {VILLE}. Les fenêtres de rénovation doivent être posées avec un joint d'étanchéité imprégné (compriband) pour empêcher l'air extérieur de s'infiltrer à la jonction entre la maçonnerie en pierre calcaire et le dormant.",
+  "Le classement AEV des fenêtres est primordial à {VILLE} (« {WIND_EXPOSURE} »). Un artisan menuisier certifié RGE sélectionnera des profilés certifiés NF CSTBat conçus pour préserver une étanchéité absolue même lors des tempêtes de Tramontane.",
   "Dans les zones à l'exposition « {WIND_EXPOSURE} » de {VILLE}, le type de vitrage doit être adapté : un double vitrage de forte épaisseur offre une résistance mécanique supérieure et élimine les vibrations acoustiques provoquées par les fortes rafales."
 ];
 
@@ -476,7 +478,7 @@ const SAVINGS_ESTIMATE_POOLS = [
 
 const FAQ_POOLS: Record<string, { question: string; answer: string }[]> = {
   main: [
-    { question: "Quel est le meilleur matériau (PVC, Alu ou Bois) pour des fenêtres à {VILLE} ?", answer: "Le PVC offre le meilleur rapport qualité/prix isolant (Uw le plus bas) et ne nécessite aucun entretien. L'aluminium est idéal pour les grandes dimensions et baies vitrées coulissantes grâce à sa finesse. Le bois est recherché pour son authenticité et reste obligatoire dans les secteurs protégés de Montpellier (ABF) et les maisons en pierre calcaires traditionnelles." },
+    { question: "Quel est le meilleur matériau (PVC, Alu ou Bois) pour des fenêtres à {VILLE} ?", answer: "Le PVC offre le meilleur rapport qualité/prix isolant (Uw le plus bas) et ne nécessite aucun entretien. L'aluminium est idéal pour les grandes dimensions et baies vitrées coulissantes grâce à sa finesse. Le bois est recherché pour son authenticité et reste obligatoire dans les secteurs protégés de Montpellier (ABF) et les maisons en pierre calcaire traditionnelles." },
     { question: "Quelles sont les obligations en copropriété pour remplacer des fenêtres à {VILLE} ?", answer: "Vous devez respecter le règlement de copropriété concernant la couleur extérieure des profilés, le matériau et le type de vitrage. Une déclaration préalable de travaux (DP) en mairie et l'accord écrit du syndic sont indispensables avant de lancer le chantier." },
     { question: "À combien s'élèvent les aides de l'État pour des fenêtres en 2026 dans le 34 ?", answer: "Les subventions MaPrimeRénov' sont calculées selon vos ressources : de 40 € à 100 € par fenêtre remplacée pour les revenus modestes à très modestes. S'y ajoutent la prime énergie (CEE) d'environ 40 € par menuiserie et la TVA réduite à 5,5% appliquée d'office par les menuisiers RGE." },
     { question: "Combien de temps dure la pose de nouvelles fenêtres à {VILLE} ?", answer: "Pour un pavillon standard de 5 à 7 fenêtres, le chantier s'étale généralement sur 2 à 3 jours. S'il s'agit d'une dépose totale, le temps d'intervention peut être légèrement rallongé afin de soigner les raccords de plâtre et de maçonnerie." },
@@ -488,7 +490,7 @@ const FAQ_POOLS: Record<string, { question: string; answer: string }[]> = {
     { question: "Est-il possible de cumuler MaPrimeRénov' et l'Éco-PTZ pour ses fenêtres à {VILLE} ?", answer: "Oui, les deux dispositifs sont parfaitement cumulables. L'Éco-PTZ finance le reste à charge après déduction de MaPrimeRénov' et des primes CEE, avec un prêt sans intérêts remboursable sur 15 ans pouvant atteindre 15 000 € pour un geste d'isolation." },
     { question: "Quel classement AEV faut-il exiger pour des fenêtres à {VILLE} ?", answer: "En Hérault, exposée au Tramontane, un classement minimum A*3 E*6B V*C2 est recommandé. Pour les communes du littoral héraultais très exposées, un classement V*C3 assure une résistance renforcée aux rafales violentes sans vibration ni infiltration." },
     { question: "Peut-on bénéficier d'aides pour remplacer des fenêtres dans un logement locatif à {VILLE} ?", answer: "Oui, les propriétaires bailleurs sont éligibles à MaPrimeRénov' et aux primes CEE à condition que le logement soit loué comme résidence principale, que les travaux soient réalisés par un artisan RGE, et que les menuiseries respectent le critère Uw ≤ 1,3 W/m².K." },
-    { question: "Quels sont les coloris de fenêtres autorisés par le PLU à {VILLE} ?", answer: "Le Plan Local d'Urbanisme encadre généralement les teintes de menuiseries extérieures. Les coloris classiques du nuancier haut-garonnais incluent le blanc, le gris anthracite (RAL 7016), le gris quartz, le noir sablé et, dans les zones patrimoniales, le rouge de Montpellier ou le vert sauge. Consultez le service d'urbanisme de votre mairie avant de commander." },
+    { question: "Quels sont les coloris de fenêtres autorisés par le PLU à {VILLE} ?", answer: "Le Plan Local d'Urbanisme encadre généralement les teintes de menuiseries extérieures. Les coloris classiques du nuancier héraultais incluent le blanc, le gris anthracite (RAL 7016), le gris quartz, le noir sablé et, dans les zones patrimoniales, l'ocre languedocien ou le vert garrigue. Consultez le service d'urbanisme de votre mairie avant de commander." },
     { question: "Comment savoir si ma maison est en zone ABF à {VILLE} ?", answer: "Vous pouvez consulter l'Atlas des Patrimoines du Ministère de la Culture ou contacter directement le service urbanisme de la mairie de {VILLE}. Les zones ABF correspondent aux périmètres de protection autour des monuments historiques (500 m) et aux Sites Patrimoniaux Remarquables (SPR)." },
     { question: "Combien coûte le remplacement d'une porte-fenêtre à {VILLE} ?", answer: "Le prix moyen d'une porte-fenêtre double vitrage posée par un artisan RGE varie de 700 € à 1 500 € en PVC, de 1 200 € à 2 200 € en aluminium et de 1 100 € à 1 800 € en bois, selon les dimensions et les options de sécurité du vitrage." },
     { question: "Les fenêtres en PVC jaunissent-elles avec le temps à {VILLE} ?", answer: "Les fenêtres PVC de qualité supérieure, certifiées NF et fabriquées avec des stabilisants anti-UV de dernière génération, conservent leur blancheur pendant plus de 25 ans. Seuls les modèles bas de gamme non certifiés peuvent jaunir sous l'ensoleillement intense du Midi." },
@@ -510,7 +512,7 @@ const FAQ_POOLS: Record<string, { question: string; answer: string }[]> = {
     { question: "Quelle est la durée de vie d'une fenêtre bois bien entretenue à {VILLE} ?", answer: "Une fenêtre bois de qualité (chêne massif ou pin sylvestre traité) peut durer 50 à 80 ans avec un entretien régulier. C'est nettement supérieur au PVC (25-35 ans) et équivalent à l'aluminium haut de gamme. Le bois est le seul matériau réparable et restaurable localement." }
   ],
   alu: [
-    { question: "Pourquoi choisir l'aluminium pour ses fenêtres à {VILLE} ?", answer: "L'aluminium est rigide, ce qui permet de fapierre calcairer des montants très fins et d'augmenter de 15% le clair de vitrage (apport de lumière naturelle). Il est idéal pour les grandes ouvertures comme les baies coulissantes et propose un choix infini de coloris RAL thermolaqués durables." },
+    { question: "Pourquoi choisir l'aluminium pour ses fenêtres à {VILLE} ?", answer: "L'aluminium est rigide, ce qui permet de fabriquer des montants très fins et d'augmenter de 15% le clair de vitrage (apport de lumière naturelle). Il est idéal pour les grandes ouvertures comme les baies coulissantes et propose un choix infini de coloris RAL thermolaqués durables." },
     { question: "Les fenêtres aluminium sont-elles assez isolantes pour le climat de {VILLE} ?", answer: "Oui, les fenêtres aluminium modernes intègrent obligatoirement un système de rupture de pont thermique par barrettes isolantes en polyamide. Elles atteignent un coefficient Uw de 1,2 à 1,4 W/m².K, conforme aux exigences de la réglementation thermique et éligible aux aides." },
     { question: "Qu'est-ce que le laquage certifié pour les fenêtres aluminium à {VILLE} ?", answer: "Il s'agit des labels Qualicoat et Qualimarine. Ils garantissent que le traitement de surface et le thermolaquage de l'aluminium résisteront à la corrosion, aux rayons ultraviolets intenses et aux rayures pendant plus de 20 ans sans décoloration." },
     { question: "Peut-on installer des fenêtres aluminium en rénovation à {VILLE} ?", answer: "Tout à fait. On peut poser le nouveau cadre en aluminium sur le dormant existant si celui-ci est sain, ou réaliser une dépose totale. Cette dernière technique est recommandée pour maximiser l'apport de lumière et garantir une étanchéité parfaite." },
@@ -525,7 +527,7 @@ const FAQ_POOLS: Record<string, { question: string; answer: string }[]> = {
     { question: "Pourquoi est-il obligatoire de passer par un artisan RGE à {VILLE} ?", answer: "Le label RGE (Reconnu Garant de l'Environnement) est requis par la loi pour bénéficier des aides d'État (MaPrimeRénov', Éco-PTZ) et des primes CEE. Il certifie également que le professionnel maîtrise les normes techniques d'isolation thermique en vigueur." },
     { question: "Comment vérifier la certification RGE d'un menuisier intervenant à {VILLE} ?", answer: "Vous pouvez consulter l'annuaire public officiel de France Rénov' ou exiger le certificat d'homologation Qualibat RGE en cours de validité de l'entreprise. Notre réseau sélectionne uniquement des menuisiers dont les assurances et labels sont à jour." },
     { question: "La TVA à 5,5% est-elle automatique avec un artisan RGE à {VILLE} ?", answer: "Oui, la TVA réduite à 5,5% (au lieu de 20%) s'applique sur la fourniture et la pose de fenêtres isolantes (Uw ≤ 1,3 W/m².K) dans un logement achevé depuis plus de 2 ans, sous réserve que les travaux soient facturés par l'artisan RGE." },
-    { question: "Qu'est-ce que la dépose totale proposée par un menuisier RGE à {VILLE} ?", answer: "La dépose totale consiste à retirer intégralement l'ancien bâti en bois pour fixer la nouvelle fenêtre directement sur la maçonnerie de pierre calcaires. Elle garantit une isolation thermique périphérique optimale et un clair de jour maximal, contrairement à la pose sur dormant existant." },
+    { question: "Qu'est-ce que la dépose totale proposée par un menuisier RGE à {VILLE} ?", answer: "La dépose totale consiste à retirer intégralement l'ancien bâti en bois pour fixer la nouvelle fenêtre directement sur la maçonnerie en pierre calcaire. Elle garantit une isolation thermique périphérique optimale et un clair de jour maximal, contrairement à la pose sur dormant existant." },
     { question: "Un artisan RGE s'occupe-t-il des démarches administratives pour les aides à {VILLE} ?", answer: "La plupart des menuisiers certifiés RGE vous accompagnent ou se chargent directement de monter vos dossiers MaPrimeRénov' et CEE. Certains déduisent même le montant des subventions directement de votre facture d'installation." },
     { question: "Quelle est la garantie offerte par un installateur RGE de fenêtres à {VILLE} ?", answer: "La pose de fenêtres est couverte par la garantie décennale (10 ans) pour les vices de pose affectant la solidité ou l'étanchéité de l'ouvrage, la garantie biennale (2 ans) de bon fonctionnement des ouvrants et la garantie de parfait achèvement (1 an)." },
     { question: "Combien de menuisiers RGE interviennent dans le secteur de {VILLE} ?", answer: "Le département de la Hérault compte plus de 250 entreprises certifiées RGE Menuiserie. Dans le secteur proche de {VILLE}, nous travaillons avec un réseau d'artisans rigoureusement sélectionnés qui assurent des délais d'intervention courts (sous 3 semaines)." },
@@ -538,12 +540,12 @@ const FAQ_POOLS: Record<string, { question: string; answer: string }[]> = {
 };
 
 // ═══════════════════════════════════════════════════════════════
-// POSE STEPS — 4 different sets
+// POSE STEPS — 7 different sets
 // ═══════════════════════════════════════════════════════════════
 
 const POSE_STEPS_POOLS = [
   [
-    { title: "Prise de mesures laser", description: "Le métreur RGE relève au millimètre les cotes de chaque ouverture de votre maison à {VILLE} pour fapierre calcairer des châssis parfaitement ajustés." },
+    { title: "Prise de mesures laser", description: "Le métreur RGE relève au millimètre les cotes de chaque ouverture de votre maison à {VILLE} pour fabriquer des châssis parfaitement ajustés." },
     { title: "Dépose de l'ancienne menuiserie", description: "Démontage soigné des ouvrants et retrait du bâti existant pour assainir le support en pierre calcaire ou en béton avant la nouvelle installation." },
     { title: "Fixation du nouveau dormant", description: "Positionnement du cadre avec vérification du niveau, de l'aplomb et fixation mécanique solide résistante à la pression du Tramontane." },
     { title: "Calfeutrement thermo-acoustique", description: "Application d'un fond de joint compriband étanche à l'extérieur et d'un calfeutrement isolant périphérique garantissant l'absence de ponts thermiques." },
@@ -552,7 +554,7 @@ const POSE_STEPS_POOLS = [
   [
     { title: "Diagnostic préalable sur site", description: "L'artisan RGE évalue l'état du bâti, identifie les contraintes d'urbanisme à {VILLE} et relève les dimensions précises de chaque tableau à équiper." },
     { title: "Retrait de l'ancien châssis", description: "Dépose soigneuse du cadre existant (bois ou PVC vieillissant), puis nettoyage de la feuillure et vérification de l'état de la maçonnerie périphérique." },
-    { title: "Calage et scellement du nouveau cadre", description: "Installation du dormant neuf avec des cales de réglage en bois stratifié, fixation par pattes ou équerres dans la maçonnerie de pierre calcaires héraultaises." },
+    { title: "Calage et scellement du nouveau cadre", description: "Installation du dormant neuf avec des cales de réglage en bois stratifié, fixation par pattes ou équerres dans la maçonnerie en pierre calcaire héraultaise." },
     { title: "Étanchéité multicouche", description: "Mise en œuvre d'un joint compriband extérieur, d'une mousse polyuréthane isolante en périphérie et d'un mastic acrylique intérieur pour une triple barrière d'étanchéité." },
     { title: "Vérification finale et remise des clés", description: "Test d'ouverture et de fermeture de chaque ouvrant, contrôle de l'étanchéité à l'eau et nettoyage complet des vitrages et du chantier." }
   ],
@@ -569,6 +571,27 @@ const POSE_STEPS_POOLS = [
     { title: "Dépose complète et mise à nu", description: "L'ancien cadre est intégralement retiré jusqu'à la maçonnerie brute, les supports sont ragréés si nécessaire pour accueillir la nouvelle menuiserie." },
     { title: "Pose et calfeutrement professionnel", description: "Fixation du dormant par pattes métalliques, vérification des niveaux dans les trois axes, puis application du triple système d'étanchéité (air, eau, vent)." },
     { title: "Finitions et nettoyage du chantier", description: "Pose des couvre-joints ou habillages, réglage fin des quincailleries, évacuation des déchets et nettoyage intérieur/extérieur complet." }
+  ],
+  [
+    { title: "Relevé des contraintes architecturales", description: "Le métreur vérifie les règles d'urbanisme applicables à {VILLE} (PLU, ABF) et photographie chaque ouverture pour préparer la fabrication sur mesure." },
+    { title: "Protection et mise en sécurité", description: "Bâchage des sols, déplacement du mobilier et installation d'un périmètre de travail propre autour de chaque ouverture à intervenir." },
+    { title: "Dépose intégrale de l'ancien cadre", description: "Extraction complète du dormant et nettoyage du rejingot pour éliminer les résidus de mastic et garantir un appui sain pour la nouvelle menuiserie." },
+    { title: "Mise en place et calage du nouveau cadre", description: "Positionnement du dormant neuf avec vérification laser du niveau et de l'aplomb, fixation par vis de chevillage dans la maçonnerie calcaire." },
+    { title: "Étanchéification et habillage", description: "Application du compriband extérieur, de la mousse PU périphérique et du joint silicone intérieur, puis pose des couvre-joints en aluminium laqué." }
+  ],
+  [
+    { title: "Audit énergétique de l'existant", description: "Le poseur RGE inspecte l'état des menuiseries actuelles à {VILLE}, évalue les pertes thermiques et recommande le type de vitrage le plus adapté au climat méditerranéen." },
+    { title: "Commande et délai de fabrication", description: "Les menuiseries sont commandées sur mesure après validation des cotes. La fabrication en atelier dure 3 à 5 semaines selon le matériau et les finitions choisies." },
+    { title: "Dépose de l'ancien et préparation du support", description: "Retrait des ouvrants puis du dormant en une pièce, grattage des anciens joints et vérification de la planéité du tableau et du rejingot." },
+    { title: "Pose, réglage et calfeutrement", description: "Installation du nouveau châssis, réglage millimétrique de la compression des joints EPDM et application du système d'étanchéité tri-couche normalisé." },
+    { title: "Réception et formation du client", description: "Démonstration du fonctionnement des ouvrants (oscillo-battant, coulissant), explication de l'entretien et remise du PV de réception au propriétaire." }
+  ],
+  [
+    { title: "Consultation technique à domicile", description: "Un artisan RGE se rend sur place à {VILLE} pour évaluer le nombre d'ouvertures, les accès du chantier et les spécificités du bâti (pierre, béton, colombages)." },
+    { title: "Sélection du vitrage adapté", description: "Choix du type de vitrage selon l'orientation de chaque fenêtre : double vitrage argon standard, contrôle solaire pour le sud/ouest, ou feuilleté acoustique côté rue." },
+    { title: "Démontage et évacuation", description: "Dépose soignée des anciens châssis avec tri sélectif des matériaux (verre, bois, PVC) pour recyclage conforme à la réglementation environnementale." },
+    { title: "Installation et scellement", description: "Mise en place du dormant neuf avec équerres de fixation inox, calage sur cales bimatière et scellement par mousse expansive à cellules fermées." },
+    { title: "Contrôle final et garantie", description: "Vérification de chaque point de fermeture, test d'étanchéité à l'eau sur les joints périphériques et remise de l'attestation de pose conforme DTU 36.5." }
   ]
 ];
 
@@ -590,6 +613,24 @@ const ALU_ADVANTAGES_POOLS = [
     { title: "Gamme RAL complète et durable", description: "Plus de 200 teintes disponibles en laquage standard ou texturé (sablé, structuré). La finition est garantie 10 ans contre le farinage et la décoloration." },
     { title: "Rigidité pour grandes portées", description: "Seul l'aluminium permet de réaliser des baies coulissantes de 6 mètres sans traverse intermédiaire, offrant une vue panoramique sans obstacle." },
     { title: "Pas d'entretien, pas de peinture", description: "L'aluminium thermolaqué ne rouille pas, ne se décolore pas et ne nécessite aucun traitement. Un nettoyage semestriel à l'eau savonneuse suffit." }
+  ],
+  [
+    { title: "Profilés ultra-minces haute performance", description: "Les montants en aluminium de 50 mm offrent un clair de vitrage maximal tout en intégrant des barrettes polyamide isolantes pour un Uw ≤ 1,3." },
+    { title: "Thermolaquage certifié Qualicoat", description: "Le traitement de surface certifié garantit une résistance aux UV méditerranéens, à la corrosion saline et aux rayures pendant 25 ans minimum." },
+    { title: "Idéal pour les grandes ouvertures", description: "L'aluminium est le seul matériau permettant de réaliser des baies coulissantes à galandage jusqu'à 6 mètres de large sans traverse intermédiaire." },
+    { title: "Bicoloration intérieur/extérieur", description: "Choisissez un coloris extérieur conforme au PLU (gris, noir, terre de sienne) et un coloris intérieur différent (blanc pur, bois clair) pour s'accorder à votre décoration." }
+  ],
+  [
+    { title: "Apport solaire maîtrisé", description: "Les profilés aluminium s'associent parfaitement aux vitrages à contrôle solaire (Sw < 0.40), indispensables pour les façades sud en Hérault." },
+    { title: "Résistance mécanique supérieure", description: "La rigidité naturelle de l'aluminium résiste sans déformation aux pressions de vent élevées (classement V*C3 à V*C4) fréquentes dans le 34." },
+    { title: "100% recyclable à l'infini", description: "En fin de vie (40+ ans), l'aluminium est fondu et réutilisé sans perte de qualité. Un choix responsable pour réduire l'empreinte carbone de votre rénovation." },
+    { title: "Zéro entretien garanti", description: "Contrairement au bois, l'aluminium thermolaqué ne nécessite ni peinture ni lasure. Un lavage à l'eau tiède savonneuse suffit pour conserver son éclat d'origine." }
+  ],
+  [
+    { title: "Montants fins, lumière maximale", description: "Avec des profilés de 45 à 55 mm, l'aluminium offre 15% de surface vitrée supplémentaire par rapport au PVC, inondant vos pièces de lumière naturelle." },
+    { title: "Esthétique contemporaine", description: "Les lignes épurées des fenêtres aluminium s'intègrent parfaitement aux architectures modernes, aux extensions et aux rénovations haut de gamme en Hérault." },
+    { title: "Choix de finitions premium", description: "Au-delà des teintes RAL classiques, l'aluminium propose des finitions sablées, texturées, aspect bois ou effet rouille pour un rendu unique et personnalisé." },
+    { title: "Longévité exceptionnelle", description: "Les fenêtres aluminium conservent leurs performances mécaniques et esthétiques pendant 40 à 50 ans sans altération, même sous le soleil intense du Midi." }
   ]
 ];
 
@@ -611,6 +652,24 @@ const RGE_CERTIFICATIONS_POOLS = [
     { title: "Protection décennale et biennale", description: "Double garantie couvrant les défauts d'étanchéité (10 ans) et les dysfonctionnements des ouvrants, crémones et joints (2 ans après réception)." },
     { title: "Vitrages certifiés Cekal AR", description: "Les doubles vitrages posés sont certifiés Cekal avec classement AR (Acoustique Renforcé) pour une isolation phonique optimale en environnement urbain." },
     { title: "Pose conforme au NF DTU 36.5", description: "Chaque chantier respecte le document technique unifié encadrant la mise en œuvre des fenêtres : fixation, calfeutrement, ventilation et finitions." }
+  ],
+  [
+    { title: "Certification Qualibat 3511 Men. Ext.", description: "Cette qualification professionnelle atteste que l'entreprise maîtrise la fabrication et la pose de menuiseries extérieures selon les règles de l'art françaises." },
+    { title: "Garantie décennale + biennale", description: "La garantie décennale couvre les défauts d'étanchéité pendant 10 ans, complétée par la garantie biennale de bon fonctionnement des mécanismes pendant 2 ans." },
+    { title: "Vitrages NF certifiés", description: "Tous les doubles vitrages posés portent le marquage NF et Cekal, garantissant les performances thermiques (Uw) et la durée de vie du joint d'assemblé." },
+    { title: "Respect des normes d'étanchéité", description: "Le système de calfeutrement triple barrière (compriband extérieur, mousse isolante, joint intérieur) assure une étanchéité pérenne conforme au DTU." }
+  ],
+  [
+    { title: "Label RGE Efficacité Énergétique", description: "Le label RGE est délivré après une formation spécifique et un audit de chantier. Il conditionne l'accès aux aides MaPrimeRénov' et à l'Éco-PTZ." },
+    { title: "Assurance responsabilité civile pro", description: "En plus de la décennale, l'artisan RGE dispose d'une RC Pro couvrant tout dommage causé pendant le chantier à votre logement ou à vos biens." },
+    { title: "Produits certifiés AEV", description: "Les menuiseries installées sont testées en laboratoire pour leur résistance à l'Air, à l'Eau et au Vent, essentiels face à la Tramontane héraultaise." },
+    { title: "Contrôle qualité Qualibat", description: "L'organisme Qualibat audite régulièrement les chantiers de l'entreprise RGE pour vérifier la conformité de la pose et la satisfaction des clients." }
+  ],
+  [
+    { title: "Qualification RGE Rénovation", description: "Cette mention spécifique certifie que le poseur est formé aux techniques d'isolation thermique des bâtiments existants, optimisant le gain DPE de vos travaux." },
+    { title: "Double protection décennale", description: "La garantie décennale de l'artisan couvre les désordres compromettant l'étanchéité, la solidité ou la sécurité de l'ouvrage pendant 10 ans après réception." },
+    { title: "Certification Cekal AR6 acoustique", description: "Le double vitrage acoustique certifié Cekal AR6 réduit les bruits extérieurs de 37 dB, idéal pour les logements proches des axes routiers en Hérault." },
+    { title: "Pose DTU 36.5 documentée", description: "L'artisan RGE documente chaque étape de la pose et remet un procès-verbal de réception détaillant les joints, fixations et réglages effectués." }
   ]
 ];
 
@@ -688,7 +747,7 @@ const SOURCES_CITATION_POOLS = [
   `Sources d'information : Barèmes ANAH 2026, Observatoire de la Rénovation Hérault, Fédération Française du Bâtiment (FFB) Occitanie.`,
   `Données compilées à partir des barèmes officiels MaPrimeRénov' 2026 (ANAH), des statistiques INSEE pour la Hérault et des relevés de prix FFB Occitanie.`,
   `Sources : Grilles tarifaires ANAH 2026, données immobilières de l'Observatoire du Logement de Montpellier Métropole et enquêtes artisanales de la CAPEB 34.`,
-  `Estimations fondées sur les barèmes MaPrimeRénov' 2026 de l'ANAH, les statistiques INSEE du parc résidentiel haut-garonnais et les devis moyens constatés par la FFB Occitanie.`,
+  `Estimations fondées sur les barèmes MaPrimeRénov' 2026 de l'ANAH, les statistiques INSEE du parc résidentiel héraultais et les devis moyens constatés par la FFB Occitanie.`,
   `Sources : Programme national MaPrimeRénov' 2026, Atlas des Patrimoines (Ministère de la Culture), relevés de l'Observatoire Régional du Bâtiment Occitanie.`,
   `Données issues des barèmes ANAH / France Rénov' 2026, statistiques INSEE des communes de Hérault (34) et enquêtes de satisfaction artisanale CAPEB Occitanie.`
 ];
@@ -711,7 +770,7 @@ const BOIS_HERITAGE_POOLS = [
   `Le patrimoine architectural de {VILLE} se caractérise par des façades en pierre calcaire typiques du Midi héraultais. Les fenêtres en bois s'y intègrent harmonieusement grâce à des profilés sur mesure reproduisant les moulures d'origine. Les artisans menuisiers du canton de {CANTON} maîtrisent la fabrication de croisillons rapportés et de traverses conformes aux prescriptions du PLU.`,
   `Dans le canton de {CANTON}, les maisons traditionnelles à colombages ou en pierre calcaire exigent des menuiseries respectueuses du bâti ancien. Le bois est le seul matériau capable de reproduire fidèlement les proportions et finitions des fenêtres d'époque, tout en intégrant un double vitrage moderne invisible depuis la rue.`,
   `Les maisons du secteur de {VILLE} présentent souvent des fenêtres à meneaux, à croisillons ou à petits carreaux caractéristiques du bâti sud-ouest. Seul le bois permet de reproduire ces détails architecturaux avec précision tout en atteignant les performances thermiques Uw ≤ 1,3 exigées pour les aides MaPrimeRénov' 2026.`,
-  `L'intégration de fenêtres bois dans le patrimoine de {VILLE} requiert un savoir-faire artisanal spécifique. Nos menuisiers partenaires du canton de {CANTON} fapierre calcairent des châssis en bois peint avec profils affinés, petits-bois intégrés au double vitrage et quincailleries apparentes en bronze, pour un rendu fidèle à l'architecture locale.`,
+  `L'intégration de fenêtres bois dans le patrimoine de {VILLE} requiert un savoir-faire artisanal spécifique. Nos menuisiers partenaires du canton de {CANTON} fabriquent des châssis en bois peint avec profils affinés, petits-bois intégrés au double vitrage et quincailleries apparentes en bronze, pour un rendu fidèle à l'architecture locale.`,
   `À {VILLE}, les façades en garrigue méditerranéenne et enduit traditionnel se marient naturellement avec les teintes chaudes du bois. Les menuiseries bois peintes dans les tons du nuancier de {INTERCOMMUNALITE} (terre de sienne, gris clair, blanc cassé) valorisent le caractère architectural des constructions locales tout en apportant une isolation thermique contemporaine.`
 ];
 

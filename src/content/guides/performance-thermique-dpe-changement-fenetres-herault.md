@@ -20,7 +20,7 @@ Pour rappel, les logements ne répondant pas aux critères de décence énergét
 * **Dès le 1er janvier 2028** : L'interdiction s'étendra aux logements de classe **F**.
 * **Dès le 1er janvier 2034** : Les logements classés **E** seront également concernés.
 
-Pour les propriétaires bailleurs haut-garonnais, le statu quo n'est plus possible.
+Pour les propriétaires bailleurs héraultais, le statu quo n'est plus possible.
 
 ---
 

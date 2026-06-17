@@ -7,7 +7,7 @@ image: "/images/guides/choisir-menuisier-rge-herault-certifications-pieges.png"
 imageAlt: "Artisan menuisier RGE avec son équipement dans son atelier"
 ---
 
-Le Tramontane, surnommé « le vent des fous » en raison de ses rafales régulières et puissantes, est une spécificité climatique majeure de la Hérault, en particulier dans le littoral héraultais et la plaine de la Garonne. Soufflant du sud-est, il peut dépasser les **90 km/h** plusieurs fois par an.
+La Tramontane, vent du nord-ouest puissant et sec, est une spécificité climatique majeure de l'Hérault, en particulier dans la plaine biterroise et le littoral languedocien. Soufflant du nord-ouest, elle peut dépasser les **90 km/h** plusieurs fois par an.
 
 Pour protéger votre logement du froid en hiver et des courants d'air siffleurs, le choix du classement **AEV** de vos fenêtres est crucial lors d'une rénovation.
 
@@ -23,17 +23,17 @@ Il mesure la quantité d'air qui traverse la fenêtre fermée sous la pression d
 
 ### E — Étanchéité à l'Eau (de E\*1A/1B à E\*9A/9B)
 Il évalue la capacité de la fenêtre à empêcher les infiltrations d'eau de pluie sous forte pression de vent. Le test dure 50 minutes sous arrosage continu.
-* Une performance de **E\*7A** ou **E\*8A** est préconisée pour les façades sud-est de Hérault sujettes aux orages d'été accompagnés d'autan.
+* Une performance de **E\*7A** ou **E\*8A** est préconisée pour les façades sud-est de l'Hérault sujettes aux orages méditerranéens violents.
 
 ### V — Résistance au Vent (de V\*1 à V\*5 pour la pression, de A à C pour la déformation)
 Il mesure la résistance structurelle de la fenêtre face aux pressions exercées par les rafales (fermeture de la crémone, flèche des profilés).
-* Un classement **V\*C3** ou **V\*C4** garantit que les dormants et battants en PVC ou alu ne se déformeront pas lors des violentes rafales d'autan.
+* Un classement **V\*C3** ou **V\*C4** garantit que les dormants et battants en PVC ou alu ne se déformeront pas lors des violentes rafales de Tramontane.
 
 ---
 
 ## 2. Le littoral héraultais : zone de vigilance maximale
 
-Les communes situées à l'est de Montpellier (comme Revel, Castanet-Tolosan ou Villefranche-de-littoral héraultais) se trouvent dans le couloir de sifflement maximal du Tramontane.
+Les communes du littoral héraultais (comme Sète, Agde ou Frontignan) ainsi que celles de l'arrière-pays exposées (Lodève, Bédarieux) se trouvent dans le couloir de sifflement maximal de la Tramontane.
 * Les fenêtres de mauvaise qualité ou mal réglées y engendrent de fortes déperditions d'énergie par infiltration d'air froid continental.
 * **Le conseil technique** : Lors du remplacement, exigez la pose d'un joint d'étanchéité compriband de classe 1 à l'extérieur pour supprimer les infiltrations d'air glacé à la jonction maçonnerie/cadre.
 
