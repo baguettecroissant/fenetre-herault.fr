@@ -317,14 +317,14 @@ function getExternalLinks(commune: Commune): ExternalLink[] {
 
 function getGuideLinks(slug: string = '', category: string = 'main'): GuideLink[] {
   const allGuides: GuideLink[] = [
-    { href: '/guides/combien-coute-remplacement-fenetre-montpellier-2026/', label: 'Budget Fenêtres Hérault 2026', desc: 'Prix moyen par matériau et communes périurbaines pour vos travaux.' },
-    { href: '/guides/aides-maprimerenov-eco-ptz-herault/', label: "Aides & Subventions 2026", desc: "Comment cumuler MaPrimeRénov', primes CEE et Éco-PTZ en Hérault." },
-    { href: '/guides/bois-pvc-aluminium-guide-menuisier-héraultais/', label: 'Bois, PVC ou Aluminium : Le Match', desc: 'Performances isolantes, coût et esthétique pour votre maison ou appartement.' },
+    { href: '/guides/prix-fenetres-montpellier-2026/', label: 'Budget Fenêtres Hérault 2026', desc: 'Prix moyen par matériau et communes périurbaines pour vos travaux.' },
+    { href: '/guides/cumuler-aides-fenetres-herault-cee-maprimerenov/', label: "Aides & Subventions 2026", desc: "Comment cumuler MaPrimeRénov', primes CEE et Éco-PTZ en Hérault." },
+    { href: '/guides/aluminium-pvc-bord-de-mer-littoral-heraultais/', label: 'Bois, PVC ou Aluminium : Le Match', desc: 'Performances isolantes, coût et esthétique pour votre maison ou appartement.' },
     { href: '/guides/renovation-fenetres-patrimoine-ecusson-montpellier-abf/', label: 'Patrimoine & Bâtiments de France', desc: 'Les contraintes ABF à respecter à Montpellier, Béziers ou Pézenas.' },
-    { href: '/guides/remplacement-fenetre-copropriete-montpellier-syndic/', label: 'Changement de fenêtres en copro', desc: 'Règles de syndic, déclaration en mairie et subventions collectives.' },
-    { href: '/guides/impact-dpe-interdiction-location-fenetres-montpellier/', label: 'Plus-value Immobilière & DPE', desc: 'Comment vos fenêtres impactent le DPE et la valeur de votre logement.' },
+    { href: '/guides/baie-vitree-coulissante-galandage-villa-mediterraneenne/', label: 'Baie vitrée coulissante & galandage', desc: 'Guide complet pour choisir votre baie vitrée en villa méditerranéenne.' },
+    { href: '/guides/performance-thermique-dpe-changement-fenetres-herault/', label: 'Plus-value Immobilière & DPE', desc: 'Comment vos fenêtres impactent le DPE et la valeur de votre logement.' },
     { href: '/guides/choisir-menuisier-rge-herault-certifications-pieges/', label: 'Tramontane et Classement AEV', desc: 'Pourquoi le classement AEV de vos menuiseries est crucial dans le 34.' },
-    { href: '/guides/fenetres-anti-chaleur-vitrage-controle-solaire-montpellier/', label: 'Protéger son logement des canicules', desc: 'Choisir des verres à contrôle solaire pour limiter la climatisation en été.' }
+    { href: '/guides/vitrage-controle-solaire-anti-canicule-herault/', label: 'Protéger son logement des canicules', desc: 'Choisir des verres à contrôle solaire pour limiter la climatisation en été.' }
   ];
 
   const catBonus = category === 'main' ? 0 : category === 'bois' ? 75 : category === 'alu' ? 50 : 150;
