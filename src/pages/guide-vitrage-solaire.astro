@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import config from '../data/config.json';
+---
+
+<Layout 
+  title="Vitrage Contrôle Solaire Hérault | Solution Anti-Chaleur 34" 
+  description="Découvrez comment le double vitrage à contrôle solaire protège votre maison contre la surchauffe estivale dans l'Hérault. Conseils d'experts RGE."
+>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle="Vitrage Contrôle Solaire Hérault | Solution Anti-Chaleur 34"
+    pageDescription="Découvrez comment le double vitrage à contrôle solaire protège votre maison contre la surchauffe estivale dans l'Hérault. Conseils d'experts RGE."
+    breadcrumbItems={[
+      { label: "Accueil", href: "/" },
+      { label: "Vitrage Solaire" }
+    ]}
+  />
+
+  <Breadcrumb items={[
+    { label: "Accueil", href: "/" },
+    { label: "Guide Vitrage Contrôle Solaire", href: "/guide-vitrage-solaire/" }
+  ]} />
+
+  <section class="static-page-section" style="background-color: var(--bg);">
+    <div class="container">
+      <div class="two-column-layout">
+        
+        <!-- Main Content -->
+        <div class="static-main-content" style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 35px; box-shadow: var(--shadow-sm);">
+          <h1>Vitrage à Contrôle Solaire : Bloquer la Chaleur dans l'Hérault</h1>
+          
+          <p>
+            Avec les étés méditerranéens de plus en plus chauds et longs, les maisons situées à Montpellier, Béziers, Sète ou Lunel subissent des surchauffes intenses. Si le double vitrage standard protège bien du froid l'hiver, il laisse entrer la majeure partie du rayonnement solaire, créant un effet de serre insupportable. La solution ? <strong>Le vitrage à contrôle solaire (vitrage ITR - Isolation Thermique Renforcée)</strong>.
+          </p>
+
+          <h2>Qu'est-ce que le vitrage à contrôle solaire ?</h2>
+          <p>
+            Un double vitrage à contrôle solaire intègre une fine couche microscopique d'oxydes métalliques noble (généralement déposée sur la face interne du verre extérieur). Cette barrière intelligente agit comme un filtre sélectif :
+          </p>
+          <ul>
+            <li><strong>Elle laisse passer la lumière visible :</strong> Votre pièce reste lumineuse et agréable sans assombrissement.</li>
+            <li><strong>Elle rejette la chaleur (rayonnement infrarouge) :</strong> Jusqu'à 75% de la chaleur du soleil est réfléchie vers l'extérieur.</li>
+            <li><strong>Elle limite la déperdition thermique en hiver :</strong> Le gaz argon inséré entre les verres et l'intercalaire isolant retiennent la chaleur du chauffage.</li>
+          </ul>
+
+          <h2>Les indicateurs clés du vitrage : Ug, g (Sw) et TL</h2>
+          <p>
+            Pour évaluer la performance de vos futures fenêtres face au climat du Languedoc, étudiez ces 3 coefficients :
+          </p>
+          <ol>
+            <li><strong>Le coefficient Ug (g pour glass) :</strong> Il mesure la perte de chaleur vers l'extérieur. Plus il est bas, plus le vitrage isole. Un bon double vitrage possède un coefficient Ug de 1.1 W/m².K (contre 2.8 pour un simple vitrage).</li>
+            <li><strong>Le facteur solaire g (ou Sw) :</strong> Il mesure la proportion d'énergie solaire qui pénètre à l'intérieur. Pour l'Hérault, recherchez un vitrage à contrôle solaire avec un facteur <strong>g &le; 0.25 ou 0.30</strong> pour bloquer efficacement la chaleur.</li>
+            <li><strong>La transmission lumineuse (TL) :</strong> Elle exprime le pourcentage de lumière naturelle qui traverse le verre. Un bon ratio se situe entre 65% et 75%.</li>
+          </ol>
+
+          <h2>Pourquoi le triple vitrage est-il souvent déconseillé dans l'Hérault ?</h2>
+          <p>
+            Le triple vitrage est extrêmement performant contre les froids intenses (comme dans les Alpes ou le Nord de la France). Cependant, dans le Sud et l'Hérault, il présente des inconvénients majeurs :
+          </p>
+          <ul>
+            <li><strong>Un poids excessif :</strong> Il fatigue les dormants et paumelles en rénovation, limitant la durée de vie des ouvertures.</li>
+            <li><strong>Un surcoût non rentable :</strong> Les hivers dans le 34 étant courts et doux, l'économie de chauffage supplémentaire ne compense pas le prix d'achat élevé.</li>
+            <li><strong>Une perte de luminosité :</strong> Le triple vitrage filtre davantage la lumière naturelle que le double vitrage.</li>
+          </ul>
+          <p>
+            En résumé, le <strong>double vitrage à contrôle solaire de type ITR</strong> reste la configuration idéale pour le littoral héraultais.
+          </p>
+
+          <h2>Conseils de pose : L'orientation de vos façades</h2>
+          <p>
+            Pour optimiser vos coûts, vous pouvez moduler le type de vitrage selon l'exposition de vos menuiseries :
+          </p>
+          <ul>
+            <li><strong>Façades Sud et Ouest :</strong> Vitrage à contrôle solaire obligatoire. Ces orientations reçoivent le soleil direct le plus fort en été (notamment l'Ouest en fin de journée lorsque la température de l'air est à son maximum).</li>
+            <li><strong>Façade Est :</strong> Recommandé si vous n'avez pas de stores extérieurs. Le soleil du matin chauffe rapidement les chambres.</li>
+            <li><strong>Façade Nord :</strong> Double vitrage standard suffisant. Le Nord ne reçoit jamais de rayons directs, vous pouvez donc maximiser la transmission lumineuse classique.</li>
+          </ul>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="static-sidebar">
+          <div class="sidebar-widget bg-teal-gradient">
+            <h3>Demande d'étude RGE</h3>
+            <p>
+              Faites analyser votre projet de rénovation par des artisans locaux certifiés RGE dans l'Hérault et recevez 3 offres.
+            </p>
+            <a href="/devis/" class="sidebar-cta-gold">Demander mes devis</a>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3>Les certifications à surveiller</h3>
+            <p style="font-size: 13px; line-height: 1.45; margin: 0 0 10px;">
+              Exigez des menuiseries possédant les labels de qualité suivants pour garantir les performances et l'accès aux aides d'État :
+            </p>
+            <ul style="font-size: 12px; list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; color: var(--text-muted);">
+              <li>🌟 <strong>Label Cekal :</strong> Garantie d'étanchéité et de résistance thermique du double vitrage pendant 10 ans.</li>
+              <li>🌟 <strong>Certification NF CSTB :</strong> Certifie la conformité technique des profilés (PVC, Alu).</li>
+              <li>🌟 <strong>Label Acotherm :</strong> Classe les performances d'affaiblissement acoustique (Ac1 à Ac4) et thermique (Th1 à Th11).</li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</Layout>

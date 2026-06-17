@@ -1,0 +1,432 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import config from '../data/config.json';
+import communes from '../data/communes.json';
+import { getCollection } from 'astro:content';
+
+const title = `Installation de Fenêtres Hérault (34) | Artisans RGE & Devis Gratuits`;
+const description = `Installation, pose et remplacement de fenêtres (PVC, alu, bois, mixte), baies vitrées et volets dans l'Hérault (34). Obtenez 3 devis gratuits d'artisans RGE.`;
+
+// Top communes for SEO linking (Montpellier, Béziers, Sète, Agde, etc.)
+const popularCommunes = communes.filter(c => c.population > 10000).slice(0, 12);
+
+// Fetch guides
+let recentGuides = [];
+try {
+  const guides = await getCollection('guides');
+  recentGuides = guides.slice(0, 3);
+} catch (e) {
+  console.log("No guides collection found yet");
+}
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+  />
+
+  <!-- Hero Section with lead form -->
+  <Hero />
+
+  <!-- Intro & Key Values Section -->
+  <section style="padding: 70px 0; background-color: var(--card-bg);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Pourquoi remplacer vos fenêtres dans l'Hérault (34) ?
+        </h2>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          Avec plus de 300 jours de soleil par an et des températures estivales extrêmes sur le littoral (Sète, Agde) comme dans l'arrière-pays, les menuiseries héraultaises doivent faire face à un double défi : bloquer la chaleur étouffante l'été et résister aux rafales de Tramontane. Installer du vitrage performant est la clé pour réduire vos factures de climatisation.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+        <div style="background: var(--bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-sm);">
+          <span style="font-size: 36px; display: block; margin-bottom: 15px;">☀️</span>
+          <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Bouclier Thermique</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.5;">
+            Le vitrage à contrôle solaire bloque jusqu'à 75% du rayonnement infrarouge. Évitez l'effet de serre dans vos pièces orientées plein sud à Montpellier ou Béziers.
+          </p>
+        </div>
+
+        <div style="background: var(--bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-sm);">
+          <span style="font-size: 36px; display: block; margin-bottom: 15px;">🌬️</span>
+          <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Résistance au Vent &amp; Embruns</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.5;">
+            Des profilés robustes conformes à la norme AEV (Air, Eau, Vent) pour résister à la Tramontane et à la corrosion saline en bord de mer.
+          </p>
+        </div>
+
+        <div style="background: var(--bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-sm);">
+          <span style="font-size: 36px; display: block; margin-bottom: 15px;">📉</span>
+          <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Rénovation Énergétique &amp; DPE</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.5;">
+            Améliorez l'étiquette DPE de votre logement pour éviter les sanctions locatives et valoriser votre patrimoine immobilier héraultais de 15 à 20%.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Modules (Simulator & Material Filter) -->
+  <section style="padding: 70px 0; background-color: var(--bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Outils et Simulateurs de Rénovation Hérault
+        </h2>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          Utilisez nos modules d'estimation pour configurer vos vitrages selon l'orientation de votre villa ou votre proximité avec la mer.
+        </p>
+      </div>
+
+      <div class="two-column-layout">
+        <!-- Simulateur Solaire -->
+        <div style="background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-md);">
+          <h3 style="font-family: var(--font-heading); font-size: 22px; font-weight: 800; color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+            <span>🧮</span> 1. Simulateur Thermique &amp; Solaire
+          </h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+            Estimez le gain de température intérieure en été et les économies d'énergie en fonction de l'exposition de vos fenêtres.
+          </p>
+
+          <div class="form-group">
+            <label for="sim_orientation">Exposition principale des fenêtres</label>
+            <select id="sim_orientation" class="form-control">
+              <option value="sud">Plein Sud (Chaleur maximale)</option>
+              <option value="est-ouest">Est ou Ouest (Soleil bas, surchauffe soir)</option>
+              <option value="nord">Nord (Peu de soleil direct)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sim_current">Vitrage actuel</label>
+            <select id="sim_current" class="form-control">
+              <option value="simple">Simple vitrage (passoire thermique)</option>
+              <option value="double-old">Double vitrage ancien (posé avant 2010)</option>
+              <option value="double-std">Double vitrage standard récent</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sim_target">Nouveau vitrage envisagé</label>
+            <select id="sim_target" class="form-control">
+              <option value="double-solar">Double vitrage à contrôle solaire (conseillé 34)</option>
+              <option value="triple">Triple vitrage (isolation thermique max)</option>
+            </select>
+          </div>
+
+          <div id="sim_result" style="background: var(--primary-light); border: 1.5px solid var(--primary); border-radius: var(--radius-sm); padding: 18px; margin-top: 20px; text-align: center;">
+            <div style="font-size: 13px; color: var(--primary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Gain thermique estimé</div>
+            <div id="sim_gain_temp" style="font-size: 28px; font-weight: 900; color: var(--secondary); margin: 5px 0;">- 4.2°C en été</div>
+            <p id="sim_gain_eco" style="font-size: 13.5px; color: var(--text); margin: 0; font-weight: 500;">Économie d'énergie estimée : <strong>230€ / an</strong></p>
+          </div>
+        </div>
+
+        <!-- Filtre Littoral -->
+        <div style="background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 22px; font-weight: 800; color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+              <span>🌊</span> 2. Filtre Matériau Littoral
+            </h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+              Déterminez le matériau le plus adapté selon la distance de votre logement par rapport à la mer méditerranée.
+            </p>
+
+            <div class="form-group">
+              <label for="filter_distance">Distance du littoral héraultais</label>
+              <select id="filter_distance" class="form-control">
+                <option value="front-mer">Front de mer (moins de 1 km - Sète, Agde, Palavas)</option>
+                <option value="proche-mer">Proche littoral (1 à 8 km - Lattes, Pérols, Mauguio)</option>
+                <option value="interieur">Arrière-pays (plus de 8 km - Lodève, Saint-Pons)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter_priority">Priorité principale</label>
+              <select id="filter_priority" class="form-control">
+                <option value="eco">Rapport qualité/prix (Budget serré)</option>
+                <option value="design">Esthétique &amp; Luminosité (Grande surface vitrée)</option>
+                <option value="patrimoine">Authenticité (Mas, Bâtiments de France)</option>
+              </select>
+            </div>
+
+            <div id="filter_result" style="background: #FFFBEB; border: 1.5px solid var(--secondary); border-radius: var(--radius-sm); padding: 18px; margin-top: 20px;">
+              <div style="font-size: 12.5px; color: #78350F; text-transform: uppercase; font-weight: 700; text-align: center;">Recommandation Profilé</div>
+              <div id="filter_recom" style="font-size: 22px; font-weight: 900; color: var(--primary); text-align: center; margin: 5px 0;">Aluminium Anodisé</div>
+              <p id="filter_reason" style="font-size: 13px; color: var(--text); margin: 0; line-height: 1.4; text-align: center;">Idéal contre la corrosion saline. Profilés fins maximisant les apports lumineux.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Table Section -->
+  <section style="padding: 70px 0; background-color: var(--card-bg);">
+    <div class="container" style="max-width: 900px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Tarifs Moyens Fenêtres dans l'Hérault (2026)
+        </h2>
+        <p style="font-size: 16px; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+          Voici une estimation moyenne des tarifs constatés chez les poseurs RGE de l'Hérault. Prix TTC comprenant la fourniture, la pose et la dépose.
+        </p>
+      </div>
+
+      <div class="table-scroll-wrapper" style="border: 1.5px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+        <table class="data-table" style="width: 100%; margin: 0;">
+          <thead>
+            <tr>
+              <th style="padding: 15px 20px;">Type de Menuiserie</th>
+              <th style="padding: 15px 20px;">Spécificités</th>
+              <th style="padding: 15px 20px; text-align: right;">Tarif Posé TTC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre PVC double vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Blanc ou Gris, ouverture oscillo-battante</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">420 - 850 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre aluminium double vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Rupture pont thermique, laquage RAL</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">680 - 1 300 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre mixte bois-alu</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Bois chaleureux intérieur, alu protecteur extérieur</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">850 - 1 650 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Baie vitrée coulissante alu</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">2 ou 3 vantaux, idéal terrasse</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">1 600 - 3 200 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Baie vitrée à galandage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Vantaux coulissants escamotables dans la cloison</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">2 500 - 5 000 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Porte-fenêtre aluminium</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">1 ou 2 vantaux, seuil extra-plat</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">700 - 1 400 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Volet roulant solaire</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Alu isolé, autonome en énergie</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">450 - 900 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-top: 15px; text-align: center;">
+        * Estimations basées sur des dimensions standards de menuiseries en rénovation. Hors contraintes majeures ABF.
+      </p>
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="/tarifs/" class="contact-btn" style="text-decoration: none; display: inline-block;">
+          🧮 Découvrir la grille tarifaire complète
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides & Articles Section -->
+  {recentGuides.length > 0 && (
+    <section style="padding: 70px 0; background-color: var(--bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+          <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+            Conseils de Poseurs RGE &amp; Guides Rénovation
+          </h2>
+          <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+            Retrouvez les dossiers techniques de nos menuisiers partenaires du 34 pour vos choix de vitrages et l'obtention de MaPrimeRénov'.
+          </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+          {recentGuides.map((guide) => (
+            <article style="background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+              <div style="padding: 24px;">
+                <span style="font-size: 12px; font-weight: bold; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.5px;">Dossier Hérault</span>
+                <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin: 8px 0 12px; line-height: 1.3;">
+                  {guide.data.title}
+                </h3>
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">
+                  {guide.data.description}
+                </p>
+              </div>
+              <div style="padding: 18px 24px; border-top: 1px solid var(--primary-light); background: #fafafa; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; color: var(--text-muted);">Par {guide.data.author}</span>
+                <a href={`/guides/${guide.id}/`} style="font-weight: 700; font-size: 13.5px; color: var(--accent); text-decoration: none;">Lire l'article &rarr;</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="/guides/" style="font-weight: 700; font-size: 15.5px; color: var(--primary); text-decoration: none;">
+            ⚡ Découvrir tous nos guides &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- pSEO Communes Link Hub -->
+  <section style="padding: 70px 0; background-color: var(--card-bg);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          📍 Installation de fenêtres dans les principales communes de l'Hérault
+        </h2>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          Nos menuisiers partenaires RGE interviennent sur l'ensemble de la métropole de Montpellier et du département de l'Hérault. Choisissez votre commune pour simuler vos primes :
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; margin-bottom: 40px;">
+        {popularCommunes.map((c) => (
+          <div style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 18px; background: var(--bg); transition: var(--transition);">
+            <a href={`/installation-fenetre-${c.slug}/`} style="font-weight: 700; font-size: 15.5px; color: var(--primary); display: flex; justify-content: space-between; text-decoration: none;">
+              <span>{c.nom}</span>
+              <span>&rarr;</span>
+            </a>
+            <div style="display: flex; gap: 8px; margin-top: 10px; font-size: 11.5px;">
+              <a href={`/baie-vitree-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;" title={`Baie vitrée ${c.nom}`}>📐 Baie Vitrée</a> ·
+              <a href={`/pro-rge-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;" title={`Artisan RGE ${c.nom}`}>🛡️ Artisan RGE</a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style="text-align: center;">
+        <a href="/communes/" style="font-weight: 700; font-size: 16px; color: var(--secondary); text-decoration: none; border-bottom: 2.5px solid var(--secondary); padding-bottom: 4px;">
+          📍 Voir la liste complète des {communes.length} communes desservies &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  // Solar Simulator Script
+  const calculateSolar = () => {
+    const orientation = document.getElementById('sim_orientation').value;
+    const current = document.getElementById('sim_current').value;
+    const target = document.getElementById('sim_target').value;
+
+    let tempReduction = 1.0;
+    let savings = 60;
+
+    // Orientation modifier
+    if (orientation === 'sud') {
+      tempReduction += 2.2;
+      savings += 120;
+    } else if (orientation === 'est-ouest') {
+      tempReduction += 1.6;
+      savings += 90;
+    } else {
+      tempReduction += 0.4;
+      savings += 30;
+    }
+
+    // Vitrage modifier
+    if (current === 'simple') {
+      tempReduction += 2.0;
+      savings += 110;
+    } else if (current === 'double-old') {
+      tempReduction += 0.9;
+      savings += 50;
+    }
+
+    // Target modifier
+    if (target === 'double-solar') {
+      tempReduction *= 1.2;
+    } else if (target === 'triple') {
+      tempReduction *= 0.8; // Triple is less optimized for blocking summer heat entering than solar double, but great for winter
+      savings += 40;
+    }
+
+    const tempVal = tempReduction.toFixed(1);
+    const ecoVal = Math.round(savings);
+
+    document.getElementById('sim_gain_temp').textContent = `- ${tempVal}°C en été`;
+    document.getElementById('sim_gain_eco').innerHTML = `Économie d'énergie estimée : <strong>${ecoVal}€ / an</strong>`;
+  };
+
+  // Coastal Filter Script
+  const calculateFilter = () => {
+    const distance = document.getElementById('filter_distance').value;
+    const priority = document.getElementById('filter_priority').value;
+
+    let recom = "Aluminium Anodisé";
+    let reason = "Idéal contre la corrosion saline. Profilés fins maximisant les apports lumineux.";
+
+    if (distance === 'front-mer') {
+      if (priority === 'eco') {
+        recom = "PVC Plaxé Traité";
+        reason = "Rapport qualité/prix excellent, résistance au sel sans entretien.";
+      } else if (priority === 'patrimoine') {
+        recom = "Bois avec Peinture Marine";
+        reason = "Charme des menuiseries traditionnelles adaptées aux contraintes ABF côtières.";
+      } else {
+        recom = "Alu Qualicoat Seaside";
+        reason = "Double label de thermolaquage spécifique pour résister à la corrosion saline côtière.";
+      }
+    } else if (distance === 'proche-mer') {
+      if (priority === 'eco') {
+        recom = "PVC Haute Performance";
+        reason = "Excellente isolation thermique face au soleil sans se déformer.";
+      } else if (priority === 'patrimoine') {
+        recom = "Mixte Bois-Aluminium";
+        reason = "Intérieur bois noble, extérieur alu sans entretien face aux vents marins.";
+      } else {
+        recom = "Aluminium Ouvrant Caché";
+        reason = "Maximise le vitrage pour les villas méditerranéennes lumineuses.";
+      }
+    } else { // Hinterland
+      if (priority === 'eco') {
+        recom = "PVC Double Vitrage";
+        reason = "Le meilleur coefficient Uw du marché pour bloquer la Tramontane froide l'hiver.";
+      } else if (priority === 'patrimoine') {
+        recom = "Bois Traditionnel";
+        reason = "Essences locales (Chêne, Pin) idéales pour la rénovation des mas anciens.";
+      } else {
+        recom = "Aluminium Bicolore";
+        reason = "Design moderne : extérieur anthracite, intérieur blanc pour votre villa.";
+      }
+    }
+
+    document.getElementById('filter_recom').textContent = recom;
+    document.getElementById('filter_reason').textContent = reason;
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const simOrientation = document.getElementById('sim_orientation');
+    const simCurrent = document.getElementById('sim_current');
+    const simTarget = document.getElementById('sim_target');
+
+    if (simOrientation && simCurrent && simTarget) {
+      simOrientation.addEventListener('change', calculateSolar);
+      simCurrent.addEventListener('change', calculateSolar);
+      simTarget.addEventListener('change', calculateSolar);
+      calculateSolar();
+    }
+
+    const filterDistance = document.getElementById('filter_distance');
+    const filterPriority = document.getElementById('filter_priority');
+
+    if (filterDistance && filterPriority) {
+      filterDistance.addEventListener('change', calculateFilter);
+      filterPriority.addEventListener('change', calculateFilter);
+      calculateFilter();
+    }
+  });
+</script>

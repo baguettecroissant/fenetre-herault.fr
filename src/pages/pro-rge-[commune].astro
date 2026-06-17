@@ -1,0 +1,261 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import CityMap from '../components/CityMap.astro';
+import StepsForm from '../components/StepsForm.astro';
+import communes from '../data/communes.json';
+import { generateCommuneContent, getDynamicPrices } from '../lib/contentEngine';
+import { getSmartNearbyCommunes } from '../lib/geoLinks';
+
+export async function getStaticPaths() {
+  return communes.map((commune) => ({
+    params: { commune: commune.slug },
+    props: { commune },
+  }));
+}
+
+const { commune } = Astro.props;
+
+// Generate content and pricing for this commune using category 'rge'
+const content = generateCommuneContent(commune, 'rge');
+const prices = getDynamicPrices(commune);
+
+// Get smart nearby communes for local cross-linking
+const nearby = getSmartNearbyCommunes(commune.slug, communes, 6, 2);
+
+const pageTitle = `Menuisier Certifié RGE à ${commune.nom} (${commune.codePostal}) — Devis Pose`;
+const pageDescription = `Trouvez un artisan poseur ou fabricant de fenêtres certifié Qualibat RGE à ${commune.nom} (${commune.codePostal}). Recevez 3 devis comparatifs et déduisez vos aides d'État.`;
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={pageTitle}
+    pageDescription={pageDescription}
+    faqItems={content.faqItems}
+    breadcrumbItems={[
+      { label: "Accueil", href: "/" },
+      { label: "Villes", href: "/communes/" },
+      { label: commune.nom, href: `/installation-fenetre-${commune.slug}/` },
+      { label: "Menuisier RGE" }
+    ]}
+    communeName={commune.nom}
+    zipCode={commune.codePostal}
+  />
+
+  <Breadcrumb items={[
+    { label: "Accueil", href: "/" },
+    { label: "Villes desservies", href: "/communes/" },
+    { label: `Menuisier Certifié RGE ${commune.nom} (${commune.codePostal})` }
+  ]} />
+
+  <!-- Hero Section -->
+  <section class="hero" style="background: linear-gradient(135deg, #1e3a8a 0%, #115e59 50%, #0f766e 100%);">
+    <div class="container hero-inner">
+      <div class="hero-content" style="text-align: left;">
+        <span class="hero-badge" style="background: linear-gradient(135deg, var(--secondary) 0%, #a16207 100%);">🛡️ Certifications RGE &amp; Qualibat</span>
+        <h1 style="font-size: 38px; line-height: 1.2; font-weight: 950; margin-bottom: 15px; color: white;">
+          Artisans Menuisiers RGE à {commune.nom} ({commune.codePostal})
+        </h1>
+        <p style="font-size: 16.5px; color: var(--primary-light); margin-bottom: 0; line-height: 1.5;">
+          {content.introParagraph}
+        </p>
+      </div>
+      <div style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-lg); color: var(--text);">
+        <h3 style="font-size: 19px; color: var(--primary); text-align: center; margin-bottom: 8px; font-weight: 850;">📋 Devis Gratuit RGE</h3>
+        <p style="font-size: 12.5px; color: var(--text-muted); text-align: center; margin-bottom: 15px; line-height: 1.4;">
+          Mise en relation directe avec les artisans RGE disponibles dans la zone de {commune.nom}.
+        </p>
+        <a href="#devis" class="sidebar-cta-gold" style="width: 100%; display: block; text-decoration: none;">Trouver un artisan RGE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content & Sidebar -->
+  <section class="static-page-section">
+    <div class="container">
+      <div class="two-column-layout">
+        
+        <!-- Main local content -->
+        <article class="static-main-content" style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 35px; box-shadow: var(--shadow-sm);">
+          <h2>Pourquoi engager un menuisier certifié RGE à {commune.nom} ?</h2>
+          <p>
+            En confiant le remplacement de vos fenêtres à un artisan titulaire de la mention <strong>RGE (Reconnu Garant de l'Environnement)</strong>, vous garantissez la réussite thermique de vos travaux et débloquez l'accès aux financements de l'État :
+          </p>
+
+          <!-- RGE Certifications Cards -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin: 25px 0;">
+            {content.rgeCertifications.map((cert) => (
+              <div style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-sm);">
+                <h4 style="font-size: 15.5px; font-weight: 850; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                  <span>🛡️</span> {cert.title}
+                </h4>
+                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.45; margin: 0;">
+                  {cert.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p>
+            {content.marketDataText} {content.realEstateInsight}
+          </p>
+
+          <h2>Exposition au vent de mer et classement AEV</h2>
+          <p>
+            {content.windExposureContext}
+          </p>
+
+          <h2>Grille de Tarifs Moyens Constatés (Achat + Pose RGE)</h2>
+          <p>
+            Retrouvez ci-dessous les prix moyens appliqués par les entreprises de menuiserie RGE du secteur de {commune.canton} pour des ouvertures standards double vitrage renforcé :
+          </p>
+
+          <!-- Dynamic Pricing Table for the current city (RGE focus) -->
+          <div class="table-scroll-wrapper" style="border: 1.5px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); margin: 25px 0;">
+            <table class="data-table" style="width: 100%; margin: 0;">
+              <thead>
+                <tr>
+                  <th>Format de Menuiserie</th>
+                  <th>Spécifications Isolantes</th>
+                  <th style="text-align: right;">Tarif Posé Moyen à {commune.nom} *</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 600;">Fenêtre PVC double vitrage</td>
+                  <td style="color: var(--text-muted);">Standard blanc, Uw ≤ 1.2</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.pvcDouble.min} - {prices.pvcDouble.max} €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Fenêtre aluminium double vitrage</td>
+                  <td style="color: var(--text-muted);">Profil fin, pont thermique, Uw ≤ 1.3</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.aluDouble.min} - {prices.aluDouble.max} €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Fenêtre bois double vitrage</td>
+                  <td style="color: var(--text-muted);">Pin/chêne massif durable, Uw ≤ 1.3</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.boisDouble.min} - {prices.boisDouble.max} €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Baie coulissante alu</td>
+                  <td style="color: var(--text-muted);">2 vantaux L240 x H215 cm, Uw ≤ 1.4</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.baieAlu.min} - {prices.baieAlu.max} €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); text-align: center; margin-top: -10px; margin-bottom: 25px;">
+            * Estimations indicatives TTC d'achat et pose par un installateur RGE. Sujettes aux finitions d'urbanisme (ABF).
+          </p>
+
+          <h2>Exigences d'urbanisme (ABF) et choix du menuisier</h2>
+          <p>
+            {content.abfRegulations}
+          </p>
+          <p>
+            {content.expertTip}
+          </p>
+
+          <h2>Rénovation Énergétique &amp; DPE à {commune.nom}</h2>
+          <p>
+            {content.diagnosticEnergetique} {content.vitrageRecommendation} {content.calendrierRenovation}
+          </p>
+
+          <!-- Local Map Embed -->
+          <CityMap cityName={commune.nom} zip={commune.codePostal} />
+
+          <h2>FAQ RGE : Engager un menuisier certifié à {commune.nom}</h2>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+            {content.faqItems.map((faq) => (
+              <details class="faq-details">
+                <summary>{faq.question}</summary>
+                <div class="faq-answer">
+                  <p style="margin: 0; font-size: 14.2px; line-height: 1.5; color: var(--text);">{faq.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <div style="margin-top: 25px; font-size: 11.5px; color: var(--text-muted); font-style: italic;">
+            {content.sourcesCitation}
+          </div>
+
+          <!-- Embedded Devis Form Anchor -->
+          <div id="devis" style="scroll-margin-top: 100px; margin-top: 50px;">
+            <div style="text-align: center; margin-bottom: 25px;">
+              <h2 style="font-size: 26px; border-left: none; padding-left: 0; color: var(--primary); margin-bottom: 5px;">
+                Mise en relation avec un artisan RGE à {commune.nom}
+              </h2>
+              <p style="font-size: 14.5px; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                Décrivez votre projet en 5 étapes rapides pour recevoir gratuitement 3 propositions chiffrées de menuisiers locaux.
+              </p>
+            </div>
+            <StepsForm initialZip={commune.codePostal} initialCommune={commune.nom} />
+          </div>
+
+        </article>
+
+        <!-- Sidebar Section -->
+        <aside class="static-sidebar">
+          <div class="sidebar-widget bg-teal-gradient">
+            <h3>Prime Énergie &amp; ANAH</h3>
+            <p>
+              {content.conseilAides}
+            </p>
+            <a href="#devis" class="sidebar-cta-gold">Demander mes devis</a>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3>Dossiers &amp; Tarifs</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px;">
+              <li><a href="/tarifs/">&rarr; Grille de Tarifs Fenêtres</a></li>
+              <li><a href="/guide-vitrage-solaire/">&rarr; Guide Vitrage Contrôle Solaire</a></li>
+              {content.guideLinks.slice(0, 2).map((g) => (
+                <li><a href={g.href}>&rarr; {g.label}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Nearby Communes Hub -->
+          <div class="sidebar-widget">
+            <h3>Artisans proches (34)</h3>
+            <p style="font-size: 12.5px; margin-bottom: 12px; line-height: 1.45;">
+              Trouvez des poseurs certifiés RGE dans les communes proches de {commune.nom} :
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+              {nearby.map((c) => (
+                <div style="border-bottom: 1px solid var(--primary-light); padding-bottom: 8px;">
+                  <span style="font-weight: 700; color: var(--primary); display: block; font-size: 13.5px; margin-bottom: 2px;">
+                    {c.nom} ({c.codePostal})
+                  </span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px;">
+                    <a href={`/installation-fenetre-${c.slug}/`} style="color: var(--secondary); text-decoration: none;">Pose</a> ·
+                    <a href={`/baie-vitree-${c.slug}/`} style="color: var(--text); text-decoration: none;">Baie</a> ·
+                    <a href={`/pro-rge-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;">RGE</a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="sidebar-widget" style="border-left: 4px solid var(--secondary);">
+            <h3>Information Publique</h3>
+            <p style="font-size: 13px; line-height: 1.45; margin: 0 0 8px;">
+              Accompagnement local France Rénov' :
+            </p>
+            <p style="font-weight: 800; font-size: 13px; color: var(--primary); margin: 0 0 2px;">
+              {content.localAgencyName}
+            </p>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 0; line-height: 1.4;">
+              Conseillers publics du 34 qualifiés pour analyser vos devis RGE avant signature.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</Layout>

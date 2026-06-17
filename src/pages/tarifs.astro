@@ -1,0 +1,153 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import config from '../data/config.json';
+---
+
+<Layout 
+  title="Tarif Pose Fenêtre Hérault (34) | Grille de Prix Menuiserie 2026" 
+  description="Consultez le guide complet des tarifs de remplacement de fenêtres (PVC, aluminium, bois, mixte) et baies vitrées dans l'Hérault. Devis RGE Gratuits."
+>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle="Tarif Pose Fenêtre Hérault (34) | Grille de Prix Menuiserie 2026"
+    pageDescription="Consultez le guide complet des tarifs de remplacement de fenêtres (PVC, aluminium, bois, mixte) et baies vitrées dans l'Hérault. Devis RGE Gratuits."
+    breadcrumbItems={[
+      { label: "Accueil", href: "/" },
+      { label: "Tarifs Menuiserie" }
+    ]}
+  />
+
+  <Breadcrumb items={[
+    { label: "Accueil", href: "/" },
+    { label: "Tarifs Hérault (34)", href: "/tarifs/" }
+  ]} />
+
+  <section class="static-page-section" style="background-color: var(--bg);">
+    <div class="container">
+      <div class="two-column-layout">
+        
+        <!-- Main Content -->
+        <div class="static-main-content" style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 35px; box-shadow: var(--shadow-sm);">
+          <h1>Grille des Prix de Fenêtres dans l'Hérault — 2026</h1>
+          
+          <p>
+            Vous envisagez de changer vos menuiseries pour améliorer l'isolation thermique de votre maison à Montpellier ou Béziers ? Le budget d'un remplacement de fenêtres dépend essentiellement du matériau (PVC, aluminium, bois ou mixte), des dimensions et des spécificités techniques (double vitrage renforcé, contrôle solaire, vitrage AEV, label Cekal).
+          </p>
+
+          <h2>Estimation des Prix par Matériau (Fourniture &amp; Pose)</h2>
+          <p>
+            Voici un récapitulatif détaillé des tarifs moyens constatés en 2026 dans le département de l'Hérault :
+          </p>
+
+          <div class="table-scroll-wrapper" style="border: 1.5px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); margin: 25px 0;">
+            <table class="data-table" style="width: 100%; margin: 0;">
+              <thead>
+                <tr>
+                  <th>Type de Menuiserie</th>
+                  <th>Spécificités techniques</th>
+                  <th style="text-align: right;">Fourchette de Prix Posé TTC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 600;">Fenêtre PVC double vitrage</td>
+                  <td style="color: var(--text-muted);">Standard, oscillo-battant, Uw &le; 1.3 W/m².K</td>
+                  <td class="price" style="text-align: right;">420 – 850 €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Fenêtre aluminium double vitrage</td>
+                  <td style="color: var(--text-muted);">Profils fins, rupture de pont thermique</td>
+                  <td class="price" style="text-align: right;">680 – 1 300 €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Fenêtre bois double vitrage</td>
+                  <td style="color: var(--text-muted);">Pin Sylvestre, Chêne lamellé, style traditionnel</td>
+                  <td class="price" style="text-align: right;">700 – 1 400 €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Fenêtre mixte Bois-Alu</td>
+                  <td style="color: var(--text-muted);">Intérieur bois isolant, extérieur alu durable</td>
+                  <td class="price" style="text-align: right;">850 – 1 650 €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Baie vitrée coulissante alu (2 rails)</td>
+                  <td style="color: var(--text-muted);">L 200 x H 215 cm, double vitrage thermique</td>
+                  <td class="price" style="text-align: right;">1 600 – 3 200 €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Baie vitrée à galandage alu</td>
+                  <td style="color: var(--text-muted);">Vantaux glissant dans les doublages</td>
+                  <td class="price" style="text-align: right;">2 500 – 5 000 €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Porte-fenêtre aluminium</td>
+                  <td style="color: var(--text-muted);">1 ou 2 vantaux, seuil extra-plat PMR</td>
+                  <td class="price" style="text-align: right;">700 – 1 400 €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Volet roulant solaire alu</td>
+                  <td style="color: var(--text-muted);">Cellule photovoltaïque intégrée, sans câblage</td>
+                  <td class="price" style="text-align: right;">450 – 900 €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Fenêtre de toit (Velux)</td>
+                  <td style="color: var(--text-muted);">Rotation ou projection, double vitrage confort</td>
+                  <td class="price" style="text-align: right;">800 – 1 600 €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Quels facteurs influencent le coût de vos menuiseries ?</h2>
+          <ul>
+            <li><strong>Le vitrage à contrôle solaire :</strong> Recommandé dans l'Hérault en raison des vagues de chaleur estivales. Il ajoute environ 10% au coût du vitrage, mais réduit les besoins en climatisation.</li>
+            <li><strong>Les contraintes ABF (Architectes des Bâtiments de France) :</strong> Dans l'Écusson à Montpellier, à Pézenas ou Lodève, le bois avec des moulures particulières et un coloris spécifique est souvent exigé, augmentant les tarifs de 15 à 30%.</li>
+            <li><strong>L'exposition au vent (Classement AEV) :</strong> En bord de mer à Sète ou Agde, les fenêtres doivent posséder une résistance à l'air (A3 ou A4) et au vent (V3 ou V4) supérieure, justifiant un surcoût sur les joints et la structure.</li>
+          </ul>
+
+          <h2>Subventions et Aides Financières Applicables en 2026</h2>
+          <p>
+            Pour inciter les ménages à sortir des passoires thermiques, l'État propose plusieurs leviers financiers cumulables :
+          </p>
+          <ol>
+            <li><strong>MaPrimeRénov' 2026 :</strong> Une prime par fenêtre remplacée (simple vitrage vers double vitrage), calculée selon vos revenus.</li>
+            <li><strong>Les Primes CEE :</strong> Distribuées par les fournisseurs d'énergie, pouvant atteindre jusqu'à 100€ par fenêtre.</li>
+            <li><strong>La TVA à taux réduit de 5,5% :</strong> Directement appliquée sur le devis par votre artisan RGE.</li>
+            <li><strong>L'Éco-PTZ (Prêt à Taux Zéro) :</strong> Financement des travaux jusqu'à 50 000€ sans intérêts sur 15 ans.</li>
+          </ol>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="static-sidebar">
+          <div class="sidebar-widget bg-teal-gradient">
+            <h3>Demande de Devis RGE</h3>
+            <p>
+              Prêt à passer à l'action ? Recevez gratuitement 3 devis comparatifs et estimez vos aides d'État dans l'Hérault.
+            </p>
+            <a href="/devis/" class="sidebar-cta-gold">Obtenir mes devis</a>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3>Exemple de Devis Rénovation</h3>
+            <p style="font-size: 13px; line-height: 1.45;">
+              Remplacement de 4 fenêtres bois simple vitrage par des fenêtres PVC double vitrage à Montpellier :
+            </p>
+            <ul style="font-size: 12px; margin: 10px 0 10px 15px; color: var(--text-muted);">
+              <li>Fourniture PVC Uw 1.2 : 2 200€</li>
+              <li>Pose &amp; Dépose totale : 800€</li>
+              <li>TVA 5.5% : 165€</li>
+              <li><strong>Total Devis TTC : 3 165€</strong></li>
+              <li>Prime CEE estimée : -400€</li>
+              <li>MaPrimeRénov' (Ménage très modeste) : -400€</li>
+              <li><strong>Reste à charge : 2 365€</strong></li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</Layout>

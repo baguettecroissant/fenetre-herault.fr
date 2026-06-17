@@ -1,0 +1,198 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+
+// Format date
+function formatDate(dateString: Date) {
+  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+  return new Date(dateString).toLocaleDateString('fr-FR', options);
+}
+
+// Fetch other guides for sidebar
+let otherGuides = [];
+try {
+  const allGuides = await getCollection('guides');
+  otherGuides = allGuides
+    .filter((g) => g.id !== guide.id)
+    .slice(0, 3);
+} catch (e) {
+  console.error(e);
+}
+---
+
+<Layout title={`${guide.data.title} | Rénovation Fenêtres 34`} description={guide.data.description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={guide.data.title}
+    pageDescription={guide.data.description}
+    breadcrumbItems={[
+      { label: "Accueil", href: "/" },
+      { label: "Guides", href: "/guides/" },
+      { label: guide.data.title }
+    ]}
+  />
+
+  <Breadcrumb items={[
+    { label: "Accueil", href: "/" },
+    { label: "Guides Rénovation", href: "/guides/" },
+    { label: guide.data.title }
+  ]} />
+
+  <section class="static-page-section" style="background-color: var(--bg);">
+    <div class="container">
+      <div class="two-column-layout">
+        
+        <!-- Main Article Content -->
+        <article class="static-main-content" style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 35px; box-shadow: var(--shadow-sm);">
+          
+          <header style="margin-bottom: 30px; border-bottom: 2px solid var(--primary-light); padding-bottom: 20px;">
+            <span style="font-size: 12.5px; font-weight: bold; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.5px;">Dossier Conseil</span>
+            <h1 style="font-family: var(--font-heading); font-size: 32px; font-weight: 950; color: var(--primary); margin: 8px 0 15px; border-bottom: none; padding-bottom: 0;">
+              {guide.data.title}
+            </h1>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; font-size: 13.5px; color: var(--text-muted);">
+              <span>🗓️ Rédigé le {formatDate(guide.data.pubDate)}</span>
+              <span>👤 {guide.data.author}</span>
+              <span>📍 Hérault (34)</span>
+            </div>
+          </header>
+
+          <!-- Featured Image -->
+          <div style="margin: 25px 0 35px; border-radius: var(--radius-sm); overflow: hidden; border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <img 
+              src={guide.data.image} 
+              alt={guide.data.imageAlt} 
+              style="width: 100%; height: auto; display: block; object-fit: cover; aspect-ratio: 16/9;"
+            />
+          </div>
+
+          <!-- Markdown Content Rendered -->
+          <div class="markdown-body">
+            <Content />
+          </div>
+
+          <div style="margin-top: 40px; padding-top: 25px; border-top: 1.5px solid var(--primary-light); font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+            <p><strong>Note éditoriale :</strong> Ce guide est rédigé de manière indépendante pour informer les propriétaires dans l'Hérault. Les subventions et réglementations de pose découlent des barèmes ANAH 2026 et du DTU 36.5. Pour obtenir une étude personnalisée, sollicitez une visite technique auprès de nos partenaires RGE.</p>
+          </div>
+        </article>
+
+        <!-- Sidebar Section -->
+        <aside class="static-sidebar">
+          <div class="sidebar-widget bg-teal-gradient">
+            <h3>Demande de Devis RGE</h3>
+            <p>
+              Prêt à passer à l'action ? Recevez gratuitement 3 devis comparatifs et estimez vos aides d'État.
+            </p>
+            <a href="/devis/" class="sidebar-cta-gold">Obtenir mes devis</a>
+          </div>
+
+          {otherGuides.length > 0 && (
+            <div class="sidebar-widget">
+              <h3>D'autres articles utiles</h3>
+              <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 10px;">
+                {otherGuides.map((g) => (
+                  <div style="border-bottom: 1px solid var(--primary-light); padding-bottom: 12px;">
+                    <h4 style="font-size: 14px; font-weight: 800; line-height: 1.3; margin-bottom: 5px;">
+                      <a href={`/guides/${g.id}/`} style="color: var(--primary); text-decoration: none;">{g.data.title}</a>
+                    </h4>
+                    <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4; margin: 0;">
+                      {g.data.description.substring(0, 85)}...
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div class="sidebar-widget" style="border-left: 4px solid var(--secondary);">
+            <h3>Contact Local Rénovation</h3>
+            <p style="font-size: 13px; line-height: 1.45; margin: 0 0 10px;">
+              Les conseillers du guichet unique France Rénov' de l'Hérault vous guident gratuitement dans les démarches administratives.
+            </p>
+            <a href="/aides-renovation/" style="font-size: 13px; color: var(--secondary); font-weight: 700;">Voir les aides régionales &rarr;</a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Styling markdown rendering elements -->
+  <style is:global>
+    .markdown-body h2 {
+      font-size: 23px;
+      margin: 35px 0 15px;
+      border-left: 4px solid var(--secondary);
+      padding-left: 12px;
+      color: var(--primary);
+    }
+    .markdown-body h3 {
+      font-size: 18px;
+      margin: 25px 0 10px;
+      color: var(--primary);
+    }
+    .markdown-body p {
+      margin-bottom: 18px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .markdown-body ul, .markdown-body ol {
+      margin-bottom: 20px;
+      padding-left: 25px;
+    }
+    .markdown-body li {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .markdown-body strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .markdown-body blockquote {
+      border-left: 4px solid var(--accent);
+      background: var(--primary-light);
+      padding: 15px 20px;
+      margin: 20px 0;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-style: italic;
+    }
+    .markdown-body blockquote p {
+      margin-bottom: 0;
+      font-size: 14.5px;
+      color: var(--primary);
+    }
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 14.5px;
+    }
+    .markdown-body th, .markdown-body td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .markdown-body th {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+  </style>
+</Layout>

@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import config from '../data/config.json';
+
+const title = `Mentions Légales | ${config.brandName}`;
+const description = `Consultez les informations éditoriales, les mentions légales et d'hébergement du site internet fenetre-herault.fr.`;
+---
+
+<Layout title={title} description={description} robots="noindex, nofollow">
+  <Breadcrumb items={[
+    { label: "Accueil", href: "/" },
+    { label: "Mentions Légales" }
+  ]} />
+
+  <section class="static-page-section" style="background-color: var(--bg);">
+    <div class="container" style="max-width: 800px;">
+      <div style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 35px; box-shadow: var(--shadow-sm);" class="static-main-content">
+        <h1>Mentions Légales</h1>
+        
+        <h2>1. Édition du site</h2>
+        <p>
+          En vertu de l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, il est précisé aux utilisateurs du site internet <strong>{config.domain}</strong> l'identité des différents intervenants dans le cadre de sa réalisation et de son suivi :
+        </p>
+        <ul>
+          <li><strong>Propriétaire du site :</strong> Association baguettecroissant / PimpSEO</li>
+          <li><strong>Contact :</strong> contact@baguettecroissant.com</li>
+          <li><strong>Directeur de la publication :</strong> baguettecroissant group</li>
+        </ul>
+
+        <h2>2. Hébergement</h2>
+        <p>
+          Le site internet est hébergé par la société <strong>Cloudflare, Inc.</strong>:<br />
+          Adresse : 101 Townsend St, San Francisco, CA 94107, USA<br />
+          Téléphone : +1 (650) 319-8930<br />
+          Site internet : www.cloudflare.com
+        </p>
+
+        <h2>3. Propriété intellectuelle</h2>
+        <p>
+          L'éditeur est propriétaire des droits de propriété intellectuelle ou détient les droits d'usage sur tous les éléments accessibles sur le site internet, notamment les textes, graphismes, logos, icônes et images. Toute reproduction, représentation, modification, publication ou adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable de l'éditeur.
+        </p>
+
+        <h2>4. Collecte et traitement des données (RGPD)</h2>
+        <p>
+          Le site internet {config.domain} propose un service gratuit de mise en relation pour obtenir des devis de travaux de menuiserie. Les données collectées via le formulaire de contact (nom, prénom, code postal, ville, adresse, email, téléphone portable) sont sauvegardées sur une base de données sécurisée <strong>Supabase</strong> et transmises uniquement à notre partenaire technique <strong>ViteUnDevis</strong> dans le but exclusif de traiter votre demande de devis.
+        </p>
+        <p>
+          Conformément aux dispositions de la loi 78-17 du 6 janvier 1978 modifiée, vous disposez d'un droit d'accès, de rectification et d'opposition aux données personnelles vous concernant. Vous pouvez exercer ce droit à tout moment en écrivant à contact@baguettecroissant.com.
+        </p>
+
+        <h2>5. Responsabilité et Affiliation</h2>
+        <p>
+          Le site internet {config.domain} fonctionne sur le modèle du Rank & Rent. Il s'agit d'un portail indépendant de génération de leads affilié à la plateforme d'intermédiation commerciale ViteUnDevis (Editeur: ViteUnDevis SAS). Le site n'est pas un installateur direct de fenêtres et ne conclut aucun contrat de travaux lui-même. L'éditeur ne peut être tenu responsable d'éventuels litiges ou malfaçons survenant lors de la réalisation des travaux par les artisans partenaires sélectionnés.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

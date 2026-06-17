@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import config from '../data/config.json';
+---
+
+<Layout 
+  title="Aides Rénovation Fenêtre Hérault | MaPrimeRénov & CEE 2026" 
+  description="Découvrez comment cumuler les aides financières MaPrimeRénov 2026, les CEE et la TVA 5.5% pour le remplacement de vos fenêtres dans le 34. Devis gratuit."
+>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle="Aides Rénovation Fenêtre Hérault | MaPrimeRénov & CEE 2026"
+    pageDescription="Découvrez comment cumuler les aides financières MaPrimeRénov 2026, les CEE et la TVA 5.5% pour le remplacement de vos fenêtres dans le 34. Devis gratuit."
+    breadcrumbItems={[
+      { label: "Accueil", href: "/" },
+      { label: "Aides Rénovation" }
+    ]}
+  />
+
+  <Breadcrumb items={[
+    { label: "Accueil", href: "/" },
+    { label: "Aides Rénovation Hérault (34)", href: "/aides-renovation/" }
+  ]} />
+
+  <section class="static-page-section" style="background-color: var(--bg);">
+    <div class="container">
+      <div class="two-column-layout">
+        
+        <!-- Main Content -->
+        <div class="static-main-content" style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 35px; box-shadow: var(--shadow-sm);">
+          <h1>Aides Financières Fenêtres Hérault (34) — Barème 2026</h1>
+          
+          <p>
+            Remplacer vos anciens vitrages par des fenêtres double vitrage ou triple vitrage performantes permet de réaliser d'importantes économies thermiques. Pour soutenir cette transition face aux canicules méditerranéennes de plus en plus intenses, l'État et les collectivités locales mettent en place des subventions financières majeures pour vos travaux dans l'Hérault.
+          </p>
+
+          <h2>1. MaPrimeRénov' 2026 : Le levier national</h2>
+          <p>
+            Gérée par l'Anah (Agence Nationale de l'Habitat), <strong>MaPrimeRénov' 2026</strong> octroie une aide par fenêtre remplacée (dans la limite de la transition d'un simple vitrage vers du double ou triple vitrage). Cette prime forfaitaire est calculée en fonction de votre catégorie de revenus (définie par couleur) :
+          </p>
+          <ul>
+            <li><strong>Ménages Bleus (Revenus très modestes) :</strong> Jusqu'à 100 € par fenêtre.</li>
+            <li><strong>Ménages Jaunes (Revenus modestes) :</strong> Jusqu'à 80 € par fenêtre.</li>
+            <li><strong>Ménages Violets (Revenus intermédiaires) :</strong> Jusqu'à 40 € par fenêtre.</li>
+            <li><strong>Ménages Roses (Revenus aisés) :</strong> Pas d'aide forfaitaire individuelle (uniquement éligibles au parcours accompagné en cas de rénovation globale).</li>
+          </ul>
+
+          <h2>2. Les Primes CEE (Certificats d'Économies d'Énergie)</h2>
+          <p>
+            Financées par les fournisseurs d'énergie (comme EDF, Engie, Total), les primes CEE s'appliquent pour l'installation de fenêtres à haute isolation thermique.
+          </p>
+          <ul>
+            <li><strong>Montant moyen :</strong> De 50€ à 100€ remboursés par fenêtre.</li>
+            <li><strong>Cumul :</strong> Totalement cumulables avec MaPrimeRénov'.</li>
+            <li><strong>Critère obligatoire :</strong> Les travaux doivent être réalisés par un menuisier certifié <strong>RGE</strong> (Reconnu Garant de l'Environnement) et la facture doit stipuler un coefficient de transmission thermique <strong>Uw &le; 1.3 W/m².K</strong> et un facteur solaire <strong>Sw &ge; 0.3</strong> (ou Uw &le; 1.4 et Sw &ge; 0.35).</li>
+          </ul>
+
+          <h2>3. La TVA réduite à 5,5%</h2>
+          <p>
+            Pour les logements achevés depuis plus de 2 ans, la TVA normalement fixée à 20% est abaissée à <strong>5,5%</strong> pour la pose de fenêtres thermiques. Cette réduction s'applique directement sur la facture de l'artisan (fourniture et main-d'œuvre).
+          </p>
+
+          <h2>4. L'Éco-Prêt à Taux Zéro (Éco-PTZ)</h2>
+          <p>
+            L'Éco-PTZ vous permet de financer vos travaux d'isolation thermique sans avancer de trésorerie et sans payer d'intérêts. En 2026, vous pouvez emprunter jusqu'à <strong>15 000 €</strong> pour une action simple (remplacement de fenêtres) et jusqu'à <strong>50 000 €</strong> pour un bouquet de travaux, remboursable sur une durée maximale de 15 ans.
+          </p>
+
+          <h2>Quelles sont les étapes pour obtenir vos aides dans le 34 ?</h2>
+          <ol>
+            <li><strong>Faire réaliser des devis :</strong> Les devis doivent être rédigés par un artisan certifié RGE actif dans l'Hérault.</li>
+            <li><strong>Déposer les dossiers d'aides AVANT de signer :</strong> La demande MaPrimeRénov' et le dossier CEE doivent être créés en ligne avant tout engagement de travaux.</li>
+            <li><strong>Visite technique préalable :</strong> Votre artisan RGE doit effectuer une visite technique sur place à votre domicile pour valider la faisabilité.</li>
+            <li><strong>Réalisation des travaux :</strong> Pose de vos menuiseries conformément aux règles de l'art (DTU 36.5).</li>
+            <li><strong>Transmission de la facture :</strong> Envoi de la facture finale sur votre espace en ligne pour recevoir vos remboursements par virement bancaire.</li>
+          </ol>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="static-sidebar">
+          <div class="sidebar-widget bg-teal-gradient">
+            <h3>Estimer mes aides 2026</h3>
+            <p>
+              Remplissez notre formulaire en 2 minutes pour connaître le montant précis des aides disponibles pour votre logement dans l'Hérault.
+            </p>
+            <a href="/devis/" class="sidebar-cta-gold">Simuler mes aides</a>
+          </div>
+
+          <div class="sidebar-widget" style="border-left: 4px solid var(--secondary);">
+            <h3>Contact Local France Rénov'</h3>
+            <p style="font-size: 13px; line-height: 1.45; margin: 0 0 10px;">
+              Les conseillers du guichet unique France Rénov' de l'Hérault vous accompagnent gratuitement dans vos dossiers administratifs et financiers :
+            </p>
+            <ul style="font-size: 12px; list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; color: var(--text-muted);">
+              <li>📍 ADIL de l'Hérault (Montpellier)</li>
+              <li>📞 Info Conseil : 04 67 55 55 55</li>
+              <li>🌐 france-renov.gouv.fr</li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</Layout>

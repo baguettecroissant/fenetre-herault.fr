@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import config from '../data/config.json';
+
+const title = `Politique de Confidentialité | ${config.brandName}`;
+const description = `Consultez les règles relatives au traitement de vos données personnelles collectées lors de vos demandes de devis sur notre site.`;
+---
+
+<Layout title={title} description={description} robots="noindex, nofollow">
+  <Breadcrumb items={[
+    { label: "Accueil", href: "/" },
+    { label: "Politique de Confidentialité" }
+  ]} />
+
+  <section class="static-page-section" style="background-color: var(--bg);">
+    <div class="container" style="max-width: 800px;">
+      <div style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 35px; box-shadow: var(--shadow-sm);" class="static-main-content">
+        <h1>Politique de Confidentialité (RGPD)</h1>
+        
+        <p>La protection de vos données personnelles est une priorité absolue pour <strong>{config.brandName}</strong>. La présente politique détaille les conditions dans lesquelles les informations que vous transmettez lors de l'utilisation du formulaire de devis sont collectées, stockées, et traitées.</p>
+
+        <h2>1. Données collectées</h2>
+        <p>
+          Lors de l'utilisation du formulaire de mise en relation de devis, les informations personnelles suivantes sont recueillies :
+        </p>
+        <ul>
+          <li><strong>Identité :</strong> Nom et Prénom.</li>
+          <li><strong>Coordonnées :</strong> Adresse email et numéro de téléphone portable.</li>
+          <li><strong>Localisation du projet :</strong> Adresse complète, Code postal et Ville du chantier.</li>
+          <li><strong>Projet :</strong> Catégorie de travaux, matériaux choisis, quantité estimée de fenêtres, et délai.</li>
+          <li><strong>Technique :</strong> Adresse IP et Agent utilisateur (navigateur).</li>
+        </ul>
+
+        <h2>2. Finalité de la collecte</h2>
+        <p>
+          Les données collectées répondent à un but précis et légitime :
+        </p>
+        <ol>
+          <li><strong>Mise en relation commerciale :</strong> Permettre à des artisans menuisiers RGE qualifiés à proximité de votre domicile dans l'Hérault d'étudier votre demande de travaux et de vous proposer des devis sur-mesure.</li>
+          <li><strong>Validation de sécurité (anti-spam) :</strong> Le numéro de portable est requis pour l'envoi d'un code SMS ou d'un appel rapide de confirmation par notre partenaire, afin d'écarter les fausses demandes.</li>
+        </ol>
+
+        <h2>3. Destinataires des données</h2>
+        <p>
+          Vos données personnelles sont stockées de façon chiffrée sur la base de données sécurisée <strong>Supabase</strong> (utilisée pour le suivi des performances du site).
+        </p>
+        <p>
+          Elles sont immédiatement transmises via API cryptée à notre partenaire exclusif <strong>ViteUnDevis</strong>, qui se charge de distribuer le lead à un maximum de 3 artisans menuisiers RGE locaux disposant de la certification requise pour vos travaux. Vos données ne sont jamais vendues à d'autres tiers ou régies publicitaires.
+        </p>
+
+        <h2>4. Durée de conservation</h2>
+        <p>
+          Les données relatives à votre demande de devis sont conservées pendant une durée maximale de 24 mois à compter de leur saisie sur le site internet, après quoi elles sont anonymisées ou détruites, sauf obligation légale de conservation.
+        </p>
+
+        <h2>5. Vos droits (RGPD)</h2>
+        <p>
+          Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez des droits suivants concernant vos données personnelles :
+        </p>
+        <ul>
+          <li>Droit d'accès et de consultation.</li>
+          <li>Droit de rectification et de modification.</li>
+          <li>Droit de suppression totale (droit à l'oubli).</li>
+          <li>Droit d'opposition et de limitation de traitement.</li>
+        </ul>
+        <p>
+          Pour toute demande d'exercice de vos droits, vous pouvez contacter notre responsable à l'adresse suivante : <strong>contact@baguettecroissant.com</strong>. Nous répondrons à votre requête dans un délai maximum de 30 jours.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

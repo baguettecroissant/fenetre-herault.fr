@@ -1,0 +1,257 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import CityMap from '../components/CityMap.astro';
+import StepsForm from '../components/StepsForm.astro';
+import communes from '../data/communes.json';
+import { generateCommuneContent, getDynamicPrices } from '../lib/contentEngine';
+import { getSmartNearbyCommunes } from '../lib/geoLinks';
+
+export async function getStaticPaths() {
+  return communes.map((commune) => ({
+    params: { commune: commune.slug },
+    props: { commune },
+  }));
+}
+
+const { commune } = Astro.props;
+
+// Generate content and pricing for this commune — using 'alu' category for baies vitrées
+const content = generateCommuneContent(commune, 'alu');
+const prices = getDynamicPrices(commune);
+
+// Get smart nearby communes for local cross-linking
+const nearby = getSmartNearbyCommunes(commune.slug, communes, 6, 2);
+
+const pageTitle = `Baie Vitrée Coulissante à ${commune.nom} (${commune.codePostal}) — Devis Alu Pose RGE`;
+const pageDescription = `Installation et remplacement de baies vitrées coulissantes et à galandage à ${commune.nom} (${commune.codePostal}). Devis gratuits d'artisans RGE du 34.`;
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={pageTitle}
+    pageDescription={pageDescription}
+    faqItems={content.faqItems}
+    breadcrumbItems={[
+      { label: "Accueil", href: "/" },
+      { label: "Villes", href: "/communes/" },
+      { label: commune.nom, href: `/installation-fenetre-${commune.slug}/` },
+      { label: "Baies Vitrées" }
+    ]}
+    communeName={commune.nom}
+    zipCode={commune.codePostal}
+  />
+
+  <Breadcrumb items={[
+    { label: "Accueil", href: "/" },
+    { label: "Villes desservies", href: "/communes/" },
+    { label: `Baie Vitrée ${commune.nom} (${commune.codePostal})` }
+  ]} />
+
+  <!-- Hero Section -->
+  <section class="hero" style="background: linear-gradient(135deg, #0f766e 0%, #115e59 60%, #047857 100%);">
+    <div class="container hero-inner">
+      <div class="hero-content" style="text-align: left;">
+        <span class="hero-badge" style="background: linear-gradient(135deg, var(--secondary) 0%, #A16207 100%);">📐 Baies Vitrées &amp; Design Méditerranéen</span>
+        <h1 style="font-size: 38px; line-height: 1.2; font-weight: 950; margin-bottom: 15px; color: white;">
+          Baie Vitrée Coulissante à {commune.nom} ({commune.codePostal})
+        </h1>
+        <p style="font-size: 16.5px; color: var(--primary-light); margin-bottom: 0; line-height: 1.5;">
+          {content.introParagraph}
+        </p>
+      </div>
+      <div style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-lg); color: var(--text);">
+        <h3 style="font-size: 19px; color: var(--primary); text-align: center; margin-bottom: 8px; font-weight: 850;">📋 Devis Baie Vitrée</h3>
+        <p style="font-size: 12.5px; color: var(--text-muted); text-align: center; margin-bottom: 15px; line-height: 1.4;">
+          Comparez 3 installateurs locaux certifiés RGE pour votre projet de baie vitrée à {commune.nom}.
+        </p>
+        <a href="#devis" class="sidebar-cta-gold" style="width: 100%; display: block; text-decoration: none;">Demander mes devis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content & Sidebar -->
+  <section class="static-page-section">
+    <div class="container">
+      <div class="two-column-layout">
+        
+        <!-- Main local content -->
+        <article class="static-main-content" style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 35px; box-shadow: var(--shadow-sm);">
+          <h2>Pourquoi choisir une baie vitrée à {commune.nom} ?</h2>
+          <p>
+            {content.expertTip}
+          </p>
+
+          <p>
+            {content.realEstateInsight}
+          </p>
+
+          <h2>Tarifs Estimés des Baies Vitrées et Coulissants à {commune.nom}</h2>
+          <p>
+            {content.tableIntro}
+          </p>
+
+          <!-- Dynamic Pricing Table for the current city (Alu/Bay focus) -->
+          <div class="table-scroll-wrapper" style="border: 1.5px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); margin: 25px 0;">
+            <table class="data-table" style="width: 100%; margin: 0;">
+              <thead>
+                <tr>
+                  <th>Modèle de Baie / Coulissant</th>
+                  <th>Dimensions Standard</th>
+                  <th style="text-align: right;">Prix Moyen Posé à {commune.nom} *</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 600;">Baie vitrée coulissante alu (2 rails)</td>
+                  <td style="color: var(--text-muted);">L 200 x H 215 cm, double vitrage standard</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.baieAlu.min} - {prices.baieAlu.max} €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Baie vitrée coulissante alu grand format</td>
+                  <td style="color: var(--text-muted);">L 240 x H 215 cm, rupture pont thermique</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{Math.round(prices.baieAlu.min * 1.15)} - {Math.round(prices.baieAlu.max * 1.15)} €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Baie vitrée coulissante alu 3 rails (3 vantaux)</td>
+                  <td style="color: var(--text-muted);">L 300 x H 215 cm, ouverture panoramique</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{Math.round(prices.baieAlu.min * 1.4)} - {Math.round(prices.baieAlu.max * 1.4)} €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Baie vitrée à galandage alu 1 rail</td>
+                  <td style="color: var(--text-muted);">L 160 x H 215 cm, refoulement dans la cloison</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.aluDouble.min * 2} - {prices.aluDouble.max * 2} €</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Baie vitrée à galandage alu 2 rails</td>
+                  <td style="color: var(--text-muted);">L 240 x H 215 cm, effacement total des vantaux</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">{prices.baieAlu.min * 1.3} - {prices.baieAlu.max * 1.3} €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); text-align: center; margin-top: -10px; margin-bottom: 25px;">
+            * Estimations indicatives TTC comprenant l'achat de la menuiserie et la pose par un artisan RGE.
+          </p>
+
+          <h2>Exigences d'urbanisme et contraintes littorales à {commune.nom}</h2>
+          <p>
+            {content.abfRegulations}
+          </p>
+          
+          <h2>Exposition au vent de mer et classement AEV</h2>
+          <p>
+            {content.windExposureContext}
+          </p>
+
+          <h2>Étapes d'installation de votre baie vitrée coulissante</h2>
+          <div style="display: flex; flex-direction: column; gap: 15px; margin: 25px 0;">
+            {content.poseSteps.map((step, idx) => (
+              <div style="display: flex; gap: 15px; background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 18px;">
+                <span style="font-family: var(--font-heading); font-size: 20px; font-weight: 950; color: var(--secondary); background: var(--primary-light); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; shrink: 0;">{idx + 1}</span>
+                <div>
+                  <h4 style="font-size: 16px; font-weight: 850; color: var(--primary); margin: 0 0 5px;">{step.title}</h4>
+                  <p style="font-size: 13.8px; color: var(--text-muted); margin: 0; line-height: 1.45;">{step.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Local Map Embed -->
+          <CityMap cityName={commune.nom} zip={commune.codePostal} />
+
+          <h2>FAQ : Questions fréquentes sur les baies vitrées à {commune.nom}</h2>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+            {content.faqItems.map((faq) => (
+              <details class="faq-details">
+                <summary>{faq.question}</summary>
+                <div class="faq-answer">
+                  <p style="margin: 0; font-size: 14.2px; line-height: 1.5;">{faq.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <div style="margin-top: 25px; font-size: 11.5px; color: var(--text-muted); font-style: italic;">
+            {content.sourcesCitation}
+          </div>
+
+          <!-- Embedded Devis Form Anchor -->
+          <div id="devis" style="scroll-margin-top: 100px; margin-top: 50px;">
+            <div style="text-align: center; margin-bottom: 25px;">
+              <h2 style="font-size: 26px; border-left: none; padding-left: 0; color: var(--primary); margin-bottom: 5px;">
+                Calculer le coût de ma baie vitrée à {commune.nom}
+              </h2>
+              <p style="font-size: 14.5px; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                Estimez vos subventions CEE &amp; MaPrimeRénov 2026 et obtenez 3 devis comparatifs gratuits.
+              </p>
+            </div>
+            <StepsForm initialZip={commune.codePostal} initialCommune={commune.nom} />
+          </div>
+
+        </article>
+
+        <!-- Sidebar Section -->
+        <aside class="static-sidebar">
+          <div class="sidebar-widget bg-teal-gradient">
+            <h3>Financements RGE</h3>
+            <p>
+              {content.conseilAides}
+            </p>
+            <a href="#devis" class="sidebar-cta-gold">Calculer mes aides</a>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3>Dossiers &amp; Tarifs</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px;">
+              <li><a href="/tarifs/">&rarr; Grille de Tarifs Menuiseries</a></li>
+              <li><a href="/guide-vitrage-solaire/">&rarr; Guide Vitrage Contrôle Solaire</a></li>
+              {content.guideLinks.slice(0, 2).map((g) => (
+                <li><a href={g.href}>&rarr; {g.label}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Nearby Communes Hub -->
+          <div class="sidebar-widget">
+            <h3>Villes limitrophes (34)</h3>
+            <p style="font-size: 12.5px; margin-bottom: 12px; line-height: 1.45;">
+              Installateurs de baies vitrées dans les communes proches de {commune.nom} :
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+              {nearby.map((c) => (
+                <div style="border-bottom: 1px solid var(--primary-light); padding-bottom: 8px;">
+                  <span style="font-weight: 700; color: var(--primary); display: block; font-size: 13.5px; margin-bottom: 2px;">
+                    {c.nom} ({c.codePostal})
+                  </span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px;">
+                    <a href={`/installation-fenetre-${c.slug}/`} style="color: var(--secondary); text-decoration: none;">Pose</a> ·
+                    <a href={`/baie-vitree-${c.slug}/`} style="color: var(--text); text-decoration: none;">Baie</a> ·
+                    <a href={`/pro-rge-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;">RGE</a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="sidebar-widget" style="border-left: 4px solid var(--secondary);">
+            <h3>Accompagnement Public</h3>
+            <p style="font-size: 13px; line-height: 1.45; margin: 0 0 8px;">
+              Votre guichet unique local :
+            </p>
+            <p style="font-weight: 800; font-size: 13px; color: var(--primary); margin: 0 0 2px;">
+              {content.localAgencyName}
+            </p>
+            <p style="font-size: 12px; color: var(--text-muted); margin: 0; line-height: 1.4;">
+              Conseils et subventions de l'ANAH 2026 pour le secteur de {commune.canton}.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</Layout>

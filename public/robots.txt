@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Block crawling of confirmation/thank-you page (no SEO value)
+Disallow: /confirmation/
+
+# Legal pages are noindex via meta robots tag — do NOT block them via robots.txt
+# so Google can read the noindex tag and properly de-index them.
+
+Sitemap: https://fenetre-herault.fr/sitemap-index.xml
